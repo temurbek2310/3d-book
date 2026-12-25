@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dasturxon menu book</title>
-<meta name="claude:search" content="An interactive 3D restaurant menu book for Uzbek food. Scrolling opens the cover, bends and turns the pages, and cooks six illustrated dishes: osh, somsa, shashlik, manti, lagman and achichuk. Visitors choose a style or filling, add dishes to an order and see the table fill up. Crimson, cobalt, turquoise and saffron with suzani, tile and ikat patterns; in Uzbek, Russian and English.">
+<meta name="claude:search" content="An interactive 3D restaurant menu book for Uzbek food. Scrolling opens the cover, bends and turns the pages, and prepares osh, somsa, shashlik, manti, lagman, achichuk, a pot of tea and a plate of sweets. Visitors choose a style or filling, add dishes to an order and see the table fill up. Crimson, cobalt, turquoise and saffron with suzani, tile and ikat patterns; in Uzbek, Russian and English.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Yeseva+One&display=swap">
 <style>
@@ -28,9 +28,9 @@ h1,h2,p,ul{margin:0;padding:0}
 #cloth{position:absolute;inset:0;width:100%;height:100%}
 
 /* top bar */
-header{position:absolute;z-index:5;inset:0 0 auto;height:var(--top);padding:0 max(20px,2.5vw);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:var(--white);background:#6f0c24;border-bottom:3px dotted #f2a91f}
+header{position:absolute;z-index:5;inset:0 0 auto;height:var(--top);padding:0 max(20px,2.5vw);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;color:var(--white);background:#6f0c24;border-bottom:3px dotted #f2a91f}
 .brand{font:24px/1 var(--serif);justify-self:start;min-height:44px}
-#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:relative}
+#tabs{justify-self:center;max-width:100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:relative}
 #tabs::-webkit-scrollbar{display:none}
 #tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:22px;font-weight:500}
 #tabs button[aria-current=true]{background:var(--white);color:var(--cloth)}
@@ -84,7 +84,7 @@ footer>button svg{width:20px}
 .dish>*,.order>*{flex-shrink:0}
 .dish>svg.band{inset:0 0 auto;height:7.5cqh}
 .dish .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:clamp(2px,1.4cqh,10px) 16px}
-.dish h2{font:400 clamp(34px,16cqmin,84px)/1 var(--serif);color:var(--crimson)}
+.dish h2{font:400 calc(clamp(34px,16cqmin,84px)*var(--k,1))/1 var(--serif);color:var(--crimson)}
 .price{font:400 clamp(20px,5.6cqmin,30px)/1.1 var(--serif);white-space:nowrap}
 .price small{font:400 14px var(--sans);color:var(--soft)}
 .desc{font-size:clamp(14px,3.7cqmin,19px);line-height:1.45;max-width:36em}
@@ -145,6 +145,7 @@ footer>button svg{width:20px}
 }
 
 /* scenes */
+.pour{stroke:#dcc04a}[data-opt="1"] .pour{stroke:#a8421a}[data-opt="2"] .pour{stroke:#e79a2b}
 .fl{transform-box:fill-box;transform-origin:50% 100%}
 .on .fl{animation:fl .55s ease-in-out infinite alternate}
 .on .fl:nth-child(2n){animation-duration:.42s;animation-delay:-.2s}
@@ -181,7 +182,7 @@ footer>button svg{width:20px}
     <nav id="tabs"></nav>
     <div class="tools">
       <select id="lang" aria-label="Language"><option value="en">EN</option><option value="uz">UZ</option><option value="ru">RU</option></select>
-      <button id="bag" data-spread="7"><svg viewBox="0 0 36 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M4 12h28l-2 23H6zM12 15V9a6 6 0 0 1 12 0v6"/></svg><span id="count"></span></button>
+      <button id="bag" data-spread="9"><svg viewBox="0 0 36 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M4 12h28l-2 23H6zM12 15V9a6 6 0 0 1 12 0v6"/></svg><span id="count"></span></button>
     </div>
   </header>
   <main id="book">
@@ -204,33 +205,39 @@ const still=matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- words ---------- */
 const T={
-en:{sub:'Six dishes from an Uzbek table',open:'Open the menu',add:'Add to order',order:'Your order',none:'Nothing here yet. Turn back a page and add a dish.',total:'Total',show:'Show to the waiter',ready:'Ready. Hand this page to your waiter.',edit:'Change the order',note:'Sample menu and prices.',sum:'soʻm',
- scroll:'Scroll to open',cook:'Scroll to cook',done:'Ready to eat',prev:'Previous page',next:'Next page',less:'Fewer',more:'More',bag:'Your order',choose:'Choose',
+en:{sub:'Six dishes, tea and sweets',open:'Open the menu',add:'Add to order',order:'Your order',none:'Nothing here yet. Turn back a page and add a dish.',total:'Total',show:'Show to the waiter',ready:'Ready. Hand this page to your waiter.',edit:'Change the order',note:'Sample menu and prices.',sum:'soʻm',
+ scroll:'Scroll to open',cook:'Scroll to cook',done:'Ready to eat',prep:'Scroll to prepare',sip:'Ready to drink',prev:'Previous page',next:'Next page',less:'Fewer',more:'More',bag:'Your order',choose:'Choose',
  d:[{n:'Osh',p:'Rice steamed over beef, onion and yellow carrot in a cast-iron qozon, finished with whole garlic.',m:'One lagan, enough for two. Contains beef and garlic.',u:'per lagan',o:['Tashkent style','Samarkand style'],s:['Onion','Beef','Yellow carrot','Rice','Garlic and chilli','Steaming']},
     {n:'Somsa',p:'Layered dough folded around onion and filling, then baked stuck to the wall of a clay tandir.',m:'Baked to order. Contains wheat and sesame.',u:'each',o:['Beef','Lamb','Pumpkin'],s:['Onto the tandir wall','Sesame','Baking','Out of the fire']},
     {n:'Shashlik',p:'Skewers turned over hot coals, served with raw onion, herbs and a splash of vinegar.',m:'Grilled over coals. Contains meat and onion.',u:'per skewer',o:['Beef','Lamb','Minced'],s:['Threading the meat','Over the coals','Onion and herbs']},
     {n:'Manti',p:'Thin dough parcels of chopped filling and onion, steamed in a stacked qasqon and topped with thick yogurt.',m:'Four pieces. Contains wheat and milk.',u:'per portion',o:['Beef','Pumpkin'],s:['Filling the steamer','Lid on, steaming','Lid off','Yogurt and herbs']},
     {n:'Lagman',p:'Hand-pulled noodles with beef, sweet pepper and tomato, in a rich broth or fried in the qozon.',m:'One deep bowl. Contains wheat, beef and egg.',u:'per bowl',o:['In broth','Fried'],s:['Noodles','Beef','Sweet pepper','Herbs','Steaming']},
-    {n:'Achichuk',p:'Tomato and onion sliced paper-thin with basil and salt. The classic partner to osh.',m:'One plate to share. No meat.',u:'per plate',o:['Mild','With chilli'],s:['Tomato','Onion','Basil and salt']}]},
-uz:{sub:'Oʻzbek dasturxonidan olti taom',open:'Menyuni ochish',add:'Buyurtmaga qoʻshish',order:'Buyurtmangiz',none:'Hozircha boʻsh. Bir varaq orqaga qaytib, taom qoʻshing.',total:'Jami',show:'Ofitsiantga koʻrsatish',ready:'Tayyor. Shu sahifani ofitsiantga koʻrsating.',edit:'Oʻzgartirish',note:'Menyu va narxlar namuna uchun.',sum:'soʻm',
- scroll:'Ochish uchun aylantiring',cook:'Pishirish uchun aylantiring',done:'Tayyor, osh boʻlsin!',prev:'Oldingi sahifa',next:'Keyingi sahifa',less:'Kamaytirish',more:'Koʻpaytirish',bag:'Buyurtmangiz',choose:'Tanlang',
+    {n:'Achichuk',p:'Tomato and onion sliced paper-thin with basil and salt. The classic partner to osh.',m:'One plate to share. No meat.',u:'per plate',o:['Mild','With chilli'],s:['Tomato','Onion','Basil and salt']},
+    {n:'Tea',p:'Brewed in a cotton-flower teapot and poured into small piyola bowls, a little at a time.',m:'One pot, enough for three.',u:'per pot',o:['Green','Black','With lemon'],s:['Tea leaves','Hot water','Lid on, brewing','Pouring']},
+    {n:'Sweets',p:'A plate for the middle of the table, with dried apricots, almonds and raisins around it.',m:'One plate to share. Contains nuts, wheat and sesame.',u:'per plate',o:['Halva','Pakhlava','Navat sugar'],s:['Sweets','Apricots','Almonds and raisins']}]},
+uz:{sub:'Olti taom, choy va shirinliklar',open:'Menyuni ochish',add:'Buyurtmaga qoʻshish',order:'Buyurtmangiz',none:'Hozircha boʻsh. Bir varaq orqaga qaytib, taom qoʻshing.',total:'Jami',show:'Ofitsiantga koʻrsatish',ready:'Tayyor. Shu sahifani ofitsiantga koʻrsating.',edit:'Oʻzgartirish',note:'Menyu va narxlar namuna uchun.',sum:'soʻm',
+ scroll:'Ochish uchun aylantiring',cook:'Pishirish uchun aylantiring',done:'Tayyor, osh boʻlsin!',prep:'Tayyorlash uchun aylantiring',sip:'Tayyor, marhamat!',prev:'Oldingi sahifa',next:'Keyingi sahifa',less:'Kamaytirish',more:'Koʻpaytirish',bag:'Buyurtmangiz',choose:'Tanlang',
  d:[{n:'Osh',p:'Choʻyan qozonda mol goʻshti, piyoz va sariq sabzi ustida dimlangan guruch, ustida butun sarimsoq.',m:'Bir lagan, ikki kishiga yetadi. Tarkibida mol goʻshti va sarimsoq bor.',u:'bir lagan',o:['Toshkentcha','Samarqandcha'],s:['Piyoz','Mol goʻshti','Sariq sabzi','Guruch','Sarimsoq va qalampir','Damlanmoqda']},
     {n:'Somsa',p:'Piyozli masalliq solingan qatlama xamir, loy tandir devoriga yopib pishiriladi.',m:'Buyurtmaga pishiriladi. Tarkibida bugʻdoy va kunjut bor.',u:'bir dona',o:['Mol goʻshti','Qoʻy goʻshti','Qovoq'],s:['Tandirga yopamiz','Kunjut','Pishmoqda','Tandirdan uzamiz']},
     {n:'Shashlik',p:'Choʻgʻ ustida aylantirib pishirilgan sixlar, piyoz, koʻkat va sirka bilan.',m:'Choʻgʻda pishiriladi. Tarkibida goʻsht va piyoz bor.',u:'bir six',o:['Mol goʻshti','Qoʻy goʻshti','Qiyma'],s:['Goʻshtni sixga tortamiz','Choʻgʻ ustida','Piyoz va koʻkat']},
     {n:'Manti',p:'Yupqa xamirga oʻralgan piyozli masalliq, qasqonda bugʻda pishiriladi va ustiga qatiq solinadi.',m:'Toʻrt dona. Tarkibida bugʻdoy va sut bor.',u:'bir porsiya',o:['Mol goʻshti','Qovoq'],s:['Qasqonga teramiz','Bugʻda pishmoqda','Qopqogʻini ochamiz','Qatiq va koʻkat']},
     {n:'Lagʻmon',p:'Qoʻlda choʻzilgan xamir, mol goʻshti, bulgʻor qalampiri va pomidor bilan, shoʻrvali yoki qovurilgan.',m:'Bir kosa. Tarkibida bugʻdoy, mol goʻshti va tuxum bor.',u:'bir kosa',o:['Shoʻrvali','Qovurma'],s:['Choʻzma xamir','Mol goʻshti','Bulgʻor qalampiri','Koʻkat','Damlanmoqda']},
-    {n:'Achichuk',p:'Yupqa toʻgʻralgan pomidor va piyoz, rayhon va tuz bilan. Oshning eng yaqin hamrohi.',m:'Bir likopcha. Goʻshtsiz.',u:'bir likopcha',o:['Achchiqsiz','Achchiq'],s:['Pomidor','Piyoz','Rayhon va tuz']}]},
-ru:{sub:'Шесть блюд с узбекского стола',open:'Открыть меню',add:'В заказ',order:'Ваш заказ',none:'Пока пусто. Вернитесь на страницу назад и добавьте блюдо.',total:'Итого',show:'Показать официанту',ready:'Готово. Покажите эту страницу официанту.',edit:'Изменить заказ',note:'Меню и цены для примера.',sum:'сум',
- scroll:'Листайте, чтобы открыть',cook:'Листайте, чтобы готовить',done:'Готово, приятного аппетита',prev:'Предыдущая страница',next:'Следующая страница',less:'Меньше',more:'Больше',bag:'Ваш заказ',choose:'Выберите',
+    {n:'Achichuk',p:'Yupqa toʻgʻralgan pomidor va piyoz, rayhon va tuz bilan. Oshning eng yaqin hamrohi.',m:'Bir likopcha. Goʻshtsiz.',u:'bir likopcha',o:['Achchiqsiz','Achchiq'],s:['Pomidor','Piyoz','Rayhon va tuz']},
+    {n:'Choy',p:'Paxta gulli choynakda damlanadi va piyolalarga oz-ozdan quyiladi.',m:'Bir choynak, uch kishiga yetadi.',u:'bir choynak',o:['Koʻk choy','Qora choy','Limonli'],s:['Choy solamiz','Qaynoq suv','Damlanmoqda','Quyamiz']},
+    {n:'Shirinliklar',p:'Dasturxon oʻrtasiga bir likopcha shirinlik, atrofida turshak, bodom va mayiz.',m:'Bir likopcha. Tarkibida yongʻoq, bugʻdoy va kunjut bor.',u:'bir likopcha',o:['Holva','Paxlava','Navvot'],s:['Shirinliklar','Turshak','Bodom va mayiz']}]},
+ru:{sub:'Шесть блюд, чай и сладости',open:'Открыть меню',add:'В заказ',order:'Ваш заказ',none:'Пока пусто. Вернитесь на страницу назад и добавьте блюдо.',total:'Итого',show:'Показать официанту',ready:'Готово. Покажите эту страницу официанту.',edit:'Изменить заказ',note:'Меню и цены для примера.',sum:'сум',
+ scroll:'Листайте, чтобы открыть',cook:'Листайте, чтобы готовить',done:'Готово, приятного аппетита',prep:'Листайте, чтобы приготовить',sip:'Готово, приятного чаепития',prev:'Предыдущая страница',next:'Следующая страница',less:'Меньше',more:'Больше',bag:'Ваш заказ',choose:'Выберите',
  d:[{n:'Плов',p:'Рис, томлённый в чугунном казане с говядиной, луком и жёлтой морковью, с целыми головками чеснока.',m:'Один ляган, хватит на двоих. Содержит говядину и чеснок.',u:'за ляган',o:['По-ташкентски','По-самаркандски'],s:['Лук','Говядина','Жёлтая морковь','Рис','Чеснок и перец','Томится']},
     {n:'Самса',p:'Слоёное тесто с луком и начинкой, испечённое на стенке глиняного тандыра.',m:'Печём под заказ. Содержит пшеницу и кунжут.',u:'за штуку',o:['Говядина','Баранина','Тыква'],s:['На стенку тандыра','Кунжут','Выпекается','Из огня']},
     {n:'Шашлык',p:'Шампуры на раскалённых углях, с сырым луком, зеленью и каплей уксуса.',m:'Готовим на углях. Содержит мясо и лук.',u:'за шампур',o:['Говядина','Баранина','Молотое'],s:['Нанизываем мясо','Над углями','Лук и зелень']},
     {n:'Манты',p:'Тонкое тесто с рубленой начинкой и луком, приготовленное на пару в каскане, сверху густой катык.',m:'Четыре штуки. Содержит пшеницу и молоко.',u:'за порцию',o:['Говядина','Тыква'],s:['Укладываем в каскан','Готовится на пару','Снимаем крышку','Катык и зелень']},
     {n:'Лагман',p:'Тянутая вручную лапша с говядиной, сладким перцем и томатами, в наваристом бульоне или жареная.',m:'Одна глубокая миска. Содержит пшеницу, говядину и яйцо.',u:'за миску',o:['С бульоном','Жареный'],s:['Лапша','Говядина','Сладкий перец','Зелень','Настаивается']},
-    {n:'Ачичук',p:'Тонко нарезанные помидоры и лук с базиликом и солью. Классическая пара к плову.',m:'Одна тарелка на стол. Без мяса.',u:'за тарелку',o:['Неострый','С острым перцем'],s:['Помидоры','Лук','Базилик и соль']}]}
+    {n:'Ачичук',p:'Тонко нарезанные помидоры и лук с базиликом и солью. Классическая пара к плову.',m:'Одна тарелка на стол. Без мяса.',u:'за тарелку',o:['Неострый','С острым перцем'],s:['Помидоры','Лук','Базилик и соль']},
+    {n:'Чай',p:'Заварен в чайнике с узором «пахта» и разлит по пиалам понемногу.',m:'Один чайник, хватит на троих.',u:'за чайник',o:['Зелёный','Чёрный','С лимоном'],s:['Засыпаем чай','Горячая вода','Заваривается','Наливаем']},
+    {n:'Сладости',p:'Тарелка на середину стола, вокруг курага, миндаль и изюм.',m:'Одна тарелка на стол. Содержит орехи, пшеницу и кунжут.',u:'за тарелку',o:['Халва','Пахлава','Нават'],s:['Сладости','Курага','Миндаль и изюм']}]}
 };
-const price=[90000,14000,24000,36000,42000,18000], N=price.length, END=N+1, all=[...price.keys()];
-const marks=[[0,.12,.26,.4,.62,.8],[0,.36,.48,.72],[0,.5,.76],[0,.36,.66,.76],[0,.36,.52,.68,.8],[0,.42,.68]];
+const price=[90000,14000,24000,36000,42000,18000,12000,30000], N=price.length, END=N+1, all=[...price.keys()];
+const marks=[[0,.12,.26,.4,.62,.8],[0,.36,.48,.72],[0,.5,.76],[0,.36,.66,.76],[0,.36,.52,.68,.8],[0,.42,.68],[0,.2,.4,.52],[0,.5,.68]];
 
 /* ---------- saved state ---------- */
 let S={lang:'en',opt:all.map(()=>0),cart:{}};
@@ -440,6 +447,63 @@ function achichuk(){
   <g transform="translate(300 446)">${plate(1.25,.62)}</g>${g}<g class="o-1">${hot}</g>`;
 }
 
+/* ---- tea ---- */
+const boll=q=>`<g transform="scale(${q})"><path d="M0 30C-40 34-56 8-50-10-32-4-14 8 0 30 14 8 32-4 50-10 56 8 40 34 0 30z" fill="${C.tq}"/><circle cx="-20" cy="-8" r="19" fill="${C.w}"/><circle cx="20" cy="-8" r="19" fill="${C.w}"/><circle cy="-24" r="21" fill="${C.w}"/><circle cy="0" r="18" fill="${C.w}"/><path d="M-12-30Q0-40 12-30M-28-14Q-20-22-12-14M12-14Q20-22 28-14" stroke="#b9c6e4" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+const brew=(rx,ry)=>['#dcc04a','#a8421a','#e79a2b'].map((c,o)=>`<ellipse class="o-${o}" rx="${rx}" ry="${ry}" fill="${c}"/>`).join('')+`<path d="M${-rx*.7} ${ry*.35}Q${-rx*.2} ${ry*.95} ${rx*.4} ${ry*.7}" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".5"/>`;
+function tea(){
+  const pot=`<path d="M96-52C190-86 196 62 92 62" fill="none" stroke="#0c1b4f" stroke-width="25"/><path d="M96-55C184-86 190 56 92 58" fill="none" stroke="${C.cob}" stroke-width="18"/>
+   <path d="M-84 42C-140 34-142-26-176-68L-196-62-190-78-158-80C-124-46-126-14-86-22z" fill="${C.cob}" stroke="#0c1b4f" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M-62 98H62L70 116H-70z" fill="#0c1b4f"/><path d="M-54-86C-130-62-128 98-56 104H56C128 98 130-62 54-86z" fill="${C.cob}"/><path d="M54-86C130-62 128 98 56 104H20C96 84 100-50 30-86z" fill="#0f2466"/>
+   <path d="M-96-34Q0-6 96-34M-96 66Q0 94 96 66" stroke="${C.saf}" stroke-width="6" fill="none"/><g transform="translate(0 26)">${boll(.86)}</g><g transform="translate(-78 22)">${boll(.4)}</g><g transform="translate(78 22)">${boll(.4)}</g>
+   <path d="M-88-46C-84-62-74-72-62-77" stroke="#8ea8f0" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  const lid=`<g class="tlid"><path d="M-58-84C-50-126 50-126 58-84 30-74-30-74-58-84z" fill="#2347ad"/><path d="M-58-84C-30-74 30-74 58-84" stroke="${C.saf}" stroke-width="6" fill="none"/><circle cy="-122" r="14" fill="${C.saf}"/></g>`;
+  let lv='';for(let i=0;i<26;i++)lv+=P(`<path d="M-9 0Q0-8 10 0 0 7-9 0z" fill="${pick(['#3e6b35','#58834a','#2c4d2b'])}"/>`,rnd(376,440),rnd(352,366),rnd(0,.09),.09,{r:rnd(-90,90)});
+  const cup=(x,y,q,live)=>`<g transform="translate(${x} ${y}) scale(${q})"><ellipse cx="6" cy="112" rx="92" ry="17" fill="#5c0b20"/><path d="M-42 88H42L48 108H-48z" fill="#cfd8e6"/><path d="M-122-4C-116 66-62 96 0 96S116 66 122-4z" fill="${C.w}"/><path d="M122-4C116 66 62 96 0 96 58 84 88 52 92-4z" fill="#cfd8e6"/><path d="M-116 24C-50 60 50 60 116 24" stroke="${C.cob}" stroke-width="7" fill="none"/>${[[-64,54,.32],[0,66,.4],[64,54,.32]].map(([a,b,c])=>`<circle cx="${a}" cy="${b}" r="${70*c}" fill="${C.cob}"/><g transform="translate(${a} ${b})">${boll(c*.8)}</g>`).join('')}<ellipse cy="-4" rx="122" ry="38" fill="${C.cob}"/><ellipse cy="-4" rx="115" ry="33" fill="${C.w}"/><ellipse cy="2" rx="106" ry="27" fill="#d9e0ee"/><g class="${live?'fill':''}" transform="translate(0 4)">${brew(100,23)}</g></g>`;
+  const leaf=(x,y,a,q)=>`<path transform="translate(${x} ${y}) rotate(${a}) scale(${q})" d="M0 0C-12-14-34-12-44-30-34-36-32-48-38-62-22-60-12-70 0-88 12-70 22-60 38-62 32-48 34-36 44-30 34-12 12-14 0 0z" fill="${pick(['#4d9a5f','#3a8350','#66ad6b'])}"/>`;
+  const grapes=(x,y,c)=>[[0,0],[24,0],[48,0],[12,20],[36,20],[24,40],[0,22],[48,22],[24,62],[12,42],[36,42]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="14" fill="${c}"/><circle cx="${x+a-4}" cy="${y+b-5}" r="4" fill="#fff" opacity=".55"/>`).join('');
+  const vine=[[10,6,170],[80,-6,200],[150,10,165],[230,-10,190],[310,6,175],[390,-6,200],[470,8,168],[550,-4,190],[600,10,175],[40,60,150],[180,50,205],[350,54,160],[510,56,200]].map(([x,y,a])=>leaf(x,y,a,1)).join('');
+  return `<rect width="600" height="720" fill="#4a2a78"/><circle cx="300" cy="300" r="300" fill="url(#gGlow)" opacity=".5"/>
+  <path d="M-10 26C150 60 420-10 610 34" stroke="#6b4a2b" stroke-width="12" fill="none"/>${grapes(96,96,'#8d2a63')}${grapes(430,90,'#a8c545')}${vine}
+  <path d="M290 20V120" stroke="#e8c26a" stroke-width="4"/><path d="M262 132L278 116H304L320 132 330 190 312 222H270L252 190z" fill="${C.saf}"/><path d="M270 138H312L320 188 306 212H276L262 188z" fill="#fff0b0"/><path d="M291 130V216M256 176H326" stroke="#b5651d" stroke-width="5"/>
+  <path d="M0 520C160 498 440 498 600 520V720H0z" fill="${C.cr}"/><path d="M0 538C160 516 440 516 600 538" stroke="${C.saf}" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round" fill="none"/>
+  <ellipse class="pshade" cx="412" cy="562" rx="112" ry="19" fill="#5c0b20"/>
+  <path class="pour" d="M205 352C198 380 194 420 193 496" fill="none" stroke-width="13" stroke-linecap="round"/>
+  ${cup(190,492,1.02,true)}
+  <path class="water" d="M408 -20V372" stroke="#d6f1fa" stroke-width="17" stroke-linecap="round"/>${lv}
+  <g class="pot">${pot}${lid}</g>
+  <g class="o-2">${P(`<circle r="33" cy="4" fill="#b98a12"/><circle r="33" fill="#ffd93b"/><circle r="27" fill="#fff6c4"/>${ring(8,()=>`<path d="M0-5L-7-23H7z" fill="#ffe263"/>`)}`,212,494,.9,.08,{s:.95})}</g>${steam(190,400)}`;
+}
+function pourTea(q,k){
+  const up=ease(clamp((k-.52)/.09))-ease(clamp((k-.86)/.08)), on=clamp((k-.61)/.03)*clamp((.85-k)/.03), lv=ease(clamp((k-.63)/.21)), w=clamp((k-.2)/.03)*clamp((.4-k)/.03), l=1-ease(clamp((k-.41)/.07));
+  q.pot.setAttribute('transform',`translate(${f(412-17*up)} ${f(446-146*up)}) rotate(${f(-35*up)})`);
+  $('.tlid',q.pot).setAttribute('transform',`translate(${f(62*l)} ${f(-74*l)}) rotate(${f(24*l)})`);
+  const s=q.svg; $('.pour',s).style.opacity=on; $('.water',s).style.opacity=w;
+  $('.pshade',s).setAttribute('opacity',f(1-up*.6));
+  const e=$('.fill',s);e.style.display=lv?'':'none';e.setAttribute('transform',`translate(0 ${f(16-14*lv)}) scale(${(.45+.55*lv).toFixed(3)})`);
+}
+
+/* ---- sweets ---- */
+const halva=()=>`<path d="M-38-10L6-26 40-10V16L-4 34-38 16z" fill="#8a5a2b" stroke="#8a5a2b" stroke-width="5" stroke-linejoin="round"/><path d="M-38-10L6-26 40-10-4 6z" fill="#fbe5b6"/><path d="M-38-10L-4 6V32L-38 15z" fill="#e3b873"/><path d="M40-10L-4 6V32L40 15z" fill="#c99450"/>${[[-14,-11],[6,-16],[18,-9],[0,-4],[-24,8],[-14,18],[14,14],[28,6]].map(([x,y],i)=>`<rect x="${x-4}" y="${y-2}" width="9" height="5" rx="2" fill="${i%3?'#7ba33c':'#fff6e0'}"/>`).join('')}`;
+const pakh=()=>`<path d="M-46 0L0-24 46 0V15L0 40-46 15z" fill="#7a3c12" stroke="#7a3c12" stroke-width="5" stroke-linejoin="round"/><path d="M-46 0L0 24V38L-46 14z" fill="#d9882c"/><path d="M46 0L0 24V38L46 14z" fill="#b5651d"/><path d="M-46 5L0 29 46 5M-46 10L0 34 46 10" stroke="#ffe0a0" stroke-width="2.500" fill="none"/><path d="M-46 0L0-24 46 0 0 24z" fill="#f2b44b"/><path d="M-24 0L0-12 24 0" stroke="#ffe9b8" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse rx="13" ry="7" cy="3" fill="#8a4a1e"/><path d="M-8 3H8" stroke="#d99a5a" stroke-width="2.500"/>`;
+const navat=()=>[[-20,4,-24,.9],[18,2,22,.95],[0,-6,0,1.15],[-6,16,-60,.7],[14,18,58,.7]].map(([x,y,a,q])=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${q})"><path d="M-14 24L-16-14 0-36 16-14 14 24z" fill="#d98a1c" stroke="#a45d10" stroke-width="3" stroke-linejoin="round"/><path d="M-14 24L-16-14 0-36 1 24z" fill="#ffc64d"/><path d="M-9-10L-2-24V8z" fill="#fff3c4"/></g>`).join('');
+const apricot=`<ellipse rx="25" ry="18" cy="4" fill="#a84a0c"/><ellipse rx="25" ry="18" fill="#f28a1c"/><path d="M-15-3Q0 7 16-4" stroke="#b9560f" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M-14-10Q-4-15 6-13" stroke="#ffd08a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+const almond=`<path d="M-20 0C-10-15 10-13 22 0 10 13-10 15-20 0z" fill="#8a4a1e"/><path d="M-16-1C-8-11 8-10 16-2" stroke="#d99a5a" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+const pome=(x,y,q)=>`<g transform="translate(${x} ${y}) scale(${q})"><path d="M-16-54L-24-84-8-72 0-88 8-72 24-84 16-54z" fill="#a3142f"/><circle r="60" fill="#8e1230"/><circle r="56" cx="-3" cy="-3" fill="#cf2140"/><path d="M-38-20C-32-36-20-44-6-46" stroke="#ff9aa5" stroke-width="9" fill="none" stroke-linecap="round"/></g>`;
+function sweets(){
+  let g='',m=['','',''],draw=[halva,pakh,navat];
+  const spot=(lo,hi)=>{const a=rnd(0,6.28),q=rnd(lo,hi);return [300+Math.cos(a)*q*196,436+Math.sin(a)*q*86]};
+  // a stacked pile: wide row first, single piece on top
+  const pile=[[-120,-22],[-42,-34],[42,-34],[120,-22],[-150,14],[-78,6],[0,0],[78,6],[150,14],[-112,42],[-38,40],[38,40],[112,42],[-76,-52],[0,-62],[76,-52],[-40,-14],[42,-14],[0,-92],[0,-36]];
+  pile.forEach(([x,y],i)=>draw.forEach((d,o)=>m[o]+=P(d(),300+x,430+y,.01+i*.02,.1,{r:rnd(-6,6),spin:rnd(-90,90),s:.98})));
+  many(16,()=>spot(.86,1.02)).forEach(([x,y])=>g+=P(apricot,x,y+4,rnd(.5,.62),.1,{r:rnd(-40,40)}));
+  many(18,()=>spot(.72,1.02)).forEach(([x,y])=>g+=P(almond,x,y+4,rnd(.68,.8),.1,{r:rnd(-90,90),s:.95}));
+  many(26,()=>spot(.7,1.04)).forEach(([x,y])=>g+=P(`<ellipse rx="10" ry="7" fill="#3f1d3a"/><path d="M-5-2Q0-5 5-2" stroke="#8d5a86" stroke-width="2.500" fill="none" stroke-linecap="round"/>`,x,y+4,rnd(.74,.88),.09,{r:rnd(-60,60)}));
+  return `<rect width="600" height="720" fill="#e2658a"/>${roundels('#cf4c74','#c23f68','#ffd9a0','#ec7f9f','#8e1630')}
+  <path d="M0 330H600V720H0z" fill="#0f8f98"/><path d="M0 330H600" stroke="${C.w}" stroke-width="9"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<path d="M${i*75} 336l37 38-37 38-37-38z" fill="${i%2?C.saf:C.w}"/><path d="M${i*75} 354l19 20-19 20-19-20z" fill="${C.cr}"/>`).join('')}
+  ${pome(96,272,1.02)}${pome(500,266,1.1)}${pome(196,284,.8)}
+  <g transform="translate(300 446)">${plate(1.25,.62)}</g>${m.map((x,o)=>`<g class="o-${o}">${x}</g>`).join('')}${g}`;
+}
+
 /* ---- table for the order page ---- */
 const non=`<circle r="86" cy="7" fill="#0b5a62"/><circle r="85" fill="#c8741f"/><circle r="80" fill="#eda53f"/><circle r="52" fill="#d98a2c"/>`+ring(12,()=>`<circle cy="-42" r="3.500" fill="#8a4512"/><circle cy="-28" r="3" fill="#8a4512"/><path d="M-9-66q9-8 18 0" stroke="#ffdc93" stroke-width="5" fill="none" stroke-linecap="round"/>`)+`<circle r="8" fill="#8a4512"/>`+ses(26);
 const icon=[`<circle r="66" fill="#f6cf78"/>${grains(120,()=>{const a=rnd(0,6.3),r=rnd(0,58);return [Math.cos(a)*r,Math.sin(a)*r]},'#fff3cc')}${Array.from({length:16},()=>`<g transform="translate(${f(rnd(-42,42))} ${f(rnd(-42,42))}) rotate(${f(rnd(0,180))}) scale(.7)">${carrot()}</g>`).join('')}${[[-20,-8],[22,12],[-6,30],[14,-28]].map(([x,y])=>`<g transform="translate(${x} ${y})">${beef(.72)}</g>`).join('')}<g transform="translate(2 0) scale(.72)">${garlic}</g>`,
@@ -447,17 +511,18 @@ const icon=[`<circle r="66" fill="#f6cf78"/>${grains(120,()=>{const a=rnd(0,6.3)
  [-34,0,34].map(y=>`<g transform="translate(0 ${y}) rotate(90)"><path d="M0-92V92" stroke="#aab1c2" stroke-width="6" stroke-linecap="round"/>${[-42,0,42].map(q=>`<g transform="translate(0 ${q}) scale(.62)">${cube(0).replace(/opacity="0"/,'')}</g>`).join('')}</g>`).join(''),
  [[-28,-26],[30,-24],[-26,28],[30,30]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.66)" data-opt="0">${mantiOne()}<ellipse cy="-8" rx="20" ry="11" fill="#fff"/></g>`).join(''),
  `<circle r="68" fill="#dd6a1f"/><g transform="translate(-126 -160) scale(.42)">${strands(34,'#fff0c4','#d9ab5e')}</g>${[[-22,-8],[24,10],[2,-26]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.7)">${beef()}</g>`).join('')}${[[-20,24,'#e0262f'],[22,-20,'#3f9b46'],[4,14,'#ffb21f']].map(([x,y,c])=>`<g transform="translate(${x} ${y}) scale(.75)">${pepper(c)}</g>`).join('')}`,
- [[-32,-22],[24,-32],[34,20],[-20,30],[0,-2]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.72)">${tomato()}</g>`).join('')+[[-14,-14],[20,14]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.8)">${slip}</g>`).join('')+`<g transform="translate(-4 20) rotate(50) scale(.7)">${basil}</g>`];
-const spots=[[122,300],[300,372],[478,300],[122,494],[300,566],[478,494]];
+ [[-32,-22],[24,-32],[34,20],[-20,30],[0,-2]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.72)">${tomato()}</g>`).join('')+[[-14,-14],[20,14]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.8)">${slip}</g>`).join('')+`<g transform="translate(-4 20) rotate(50) scale(.7)">${basil}</g>`,'',
+ [[-26,-20],[28,-20],[0,20]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.72)">${pakh()}</g>`).join('')+[[-44,22],[46,24],[0,-48]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.8)">${apricot}</g>`).join('')];
+const spots=[[122,206],[300,270],[478,206],[122,390],[300,454],[478,390],[482,574,1],[122,572]];
 const tableScene=()=>`<rect x="-600" y="-300" width="1800" height="1320" fill="${C.tq}"/>${[[0,0],[600,0],[0,720],[600,720]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(1.550)">${suzani('#0c7f88','#0a6d78','#ffd36b','#19b3b8','#b3173a')}</g>`).join('')}
- <g transform="translate(300 192) scale(.86)">${non}</g>
- <g transform="translate(486 648) scale(.8)"><path d="M52 6q46-4 52-34" stroke="#0c1b4f" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M-56-16q-42 18 0 44" stroke="${C.cob}" stroke-width="13" fill="none"/><circle r="62" cy="6" fill="#0c1b4f"/><circle r="61" fill="${C.cob}"/>${ring(12,()=>`<path d="M0-34C-9-41-8-51 0-56 8-51 9-41 0-34z" fill="${C.w}"/>`)}<circle r="29" fill="${C.w}"/><circle r="22" fill="${C.cob}"/><circle r="9" fill="${C.saf}"/></g>
- <g transform="translate(116 646) scale(.9)"><circle r="42" cy="5" fill="#0b5a62"/><circle r="41" fill="${C.w}"/><circle r="36" fill="${C.cob}"/><circle r="30" fill="#d99a1c"/><path d="M-18-8Q-8-20 6-20" stroke="#ffe59b" stroke-width="5" fill="none" stroke-linecap="round"/></g>
- ${spots.map(([x,y],i)=>`<g transform="translate(${x} ${y})">${plate(.42,.42)}<g class="served" id="sv${i}" style="display:none"><g transform="scale(.76)">${icon[i]}</g><g transform="translate(64 -60)"><circle r="23" fill="${C.cr}"/><text y="8" text-anchor="middle" fill="#fff" font-family="Yeseva One,Georgia,serif" font-size="23"></text></g></g></g>`).join('')}`;
+ <g transform="translate(300 104) scale(.82)">${non}</g>
+ <g transform="translate(474 580) scale(.94)"><path d="M52 6q46-4 52-34" stroke="#0c1b4f" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M-56-16q-42 18 0 44" stroke="${C.cob}" stroke-width="13" fill="none"/><circle r="62" cy="6" fill="#0c1b4f"/><circle r="61" fill="${C.cob}"/>${ring(12,()=>`<path d="M0-34C-9-41-8-51 0-56 8-51 9-41 0-34z" fill="${C.w}"/>`)}<circle r="29" fill="${C.w}"/><circle r="22" fill="${C.cob}"/><circle r="9" fill="${C.saf}"/></g>
+ <g transform="translate(304 602) scale(.95)"><circle r="42" cy="5" fill="#0b5a62"/><circle r="41" fill="${C.w}"/><circle r="36" fill="${C.cob}"/><circle r="30" fill="#d99a1c"/><path d="M-18-8Q-8-20 6-20" stroke="#ffe59b" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+ ${spots.map(([x,y,bare],i)=>`<g transform="translate(${x} ${y})">${bare?'':plate(.42,.42)}<g class="served" id="sv${i}" style="display:none"><g transform="scale(.76)">${icon[i]}</g><g transform="translate(64 -60)"><circle r="23" fill="${C.cr}"/><text y="8" text-anchor="middle" fill="#fff" font-family="Yeseva One,Georgia,serif" font-size="23"></text></g></g></g>`).join('')}`;
 
 /* ---------- build the pages ---------- */
 const chekich=`<svg viewBox="-50 -50 100 100" fill="currentColor"><circle r="47" fill="none" stroke="currentColor" stroke-width="3"/>${ring(16,()=>`<circle cy="-39" r="3"/>`)}${ring(8,()=>`<path d="M0-24l4-8-4-4-4 4z"/>`)}<circle r="20" fill="#fbfaf6" stroke="currentColor" stroke-width="2"/></svg>`;
-const band=(i)=>`<svg class="band" viewBox="0 0 640 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="40" fill="${[C.cob,C.cr,'#5b1140','#0f7f88','#c9431f','#2b7047',C.tq][i]}"/>${Array.from({length:17},(_,n)=>`<g transform="translate(${n*40} 20)"><g transform="scale(.15)">${suzani(...[[C.tq,C.w,C.saf,C.cob,C.cr],[C.saf,C.w,C.cob,C.cr,C.tq],['#e0457b',C.saf,C.w,'#5b1140',C.tq],[C.w,C.saf,C.cr,C.cob,C.tq],[C.saf,C.w,C.cob,C.cr,C.tq],['#ff6a55',C.w,C.saf,C.cr,C.tq],[C.w,C.cob,C.saf,C.cr,C.tq]][i])}</g><path d="M20-5l5 5-5 5-5-5z" fill="${C.w}"/></g>`).join('')}</svg>`;
+const band=(i)=>`<svg class="band" viewBox="0 0 640 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="40" fill="${[C.cob,C.cr,'#5b1140','#0f7f88','#c9431f','#2b7047','#4a2a78','#c23f68',C.tq][i]}"/>${Array.from({length:17},(_,n)=>`<g transform="translate(${n*40} 20)"><g transform="scale(.15)">${suzani(...[[C.tq,C.w,C.saf,C.cob,C.cr],[C.saf,C.w,C.cob,C.cr,C.tq],['#e0457b',C.saf,C.w,'#5b1140',C.tq],[C.w,C.saf,C.cr,C.cob,C.tq],[C.saf,C.w,C.cob,C.cr,C.tq],['#ff6a55',C.w,C.saf,C.cr,C.tq],['#a8c545',C.w,C.saf,'#8d2a63',C.tq],['#ff9ab5',C.w,C.saf,C.cr,C.tq],[C.w,C.cob,C.saf,C.cr,C.tq]][i])}</g><path d="M20-5l5 5-5 5-5-5z" fill="${C.w}"/></g>`).join('')}</svg>`;
 const L=$('#L'),R=$('#R');
 L.innerHTML=all.map(i=>`<section class="page dish" data-i="${i}">${band(i)}
  <div class="head"><h2 data-t="n"></h2><p class="price"><span></span> <small></small></p></div><p class="desc" data-t="p"></p>
@@ -469,7 +534,7 @@ const cov=(h,y,m)=>`<rect width="600" height="${h}" fill="${C.cob}"/><rect x="22
  ${(h<600?[70,110,250,290]:[45,135,225,315]).map((a,i)=>`<g transform="translate(300 ${y}) rotate(${a}) translate(0 ${-102*m}) scale(${m*.64})">${sprig('#19a7ae',i%2?C.saf:'#e2375c')}</g>`).join('')}<g transform="translate(300 ${y}) scale(${m})">${suzani('#d11f45',C.w,C.saf,C.cob,C.tq)}</g>`;
 const cover=`<g class="vt">${cov(700,262,1.64)}</g><g class="vs">${cov(470,160,.98)}</g>`;
 R.innerHTML=`<section class="page cover">${svg(cover,'cv')}<div class="in"><h1>Dasturxon</h1><p></p><button class="go"></button></div></section>`
- +[osh,somsaScene,shash,mantiScene,lagman,achichuk].map((s,i)=>`<section class="page scene" role="img" data-i="${i}">${svg(s())}</section>`).join('')
+ +[osh,somsaScene,shash,mantiScene,lagman,achichuk,tea,sweets].map((s,i)=>`<section class="page scene" role="img" data-i="${i}">${svg(s())}</section>`).join('')
  +`<section class="page table" role="img">${svg(tableScene())}</section><div class="shade"></div><div class="gut"></div>`;
 $('#cloth').innerHTML=`<rect width="1440" height="900" fill="#8e1630"/>`+[[90,120,1.7],[1350,120,1.7],[90,780,1.7],[1350,780,1.7],[720,-40,1.5],[720,940,1.5],[400,450,1.3],[1040,450,1.3]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})">${suzani('#b3233f','#7a0f27','#f2a91f','#a51d3a','#19a7ae')}</g>`).join('')
  +[[90,450,0],[1350,450,0],[330,80,90],[1110,80,-90],[330,850,90],[1110,850,-90]].map(([x,y,r])=>`<g transform="translate(${x} ${y+40}) rotate(${r})">${sprig('#c43a52','#f2a91f')}</g>`).join('');
@@ -479,7 +544,7 @@ const left=[null,...$$('.page',L)], right=$$('.page',R), scenes=$$('.scene');
 /* ---------- cooking ---------- */
 const kits=scenes.map(s=>({
   ps:$$('.p',s).map(e=>{const [x,y,t,d,r,sp,sc,fx,fy,fs]=e.dataset.p.split(',');return {e,x:+x,y:+y,t:+t,d:+d,r:+r,sp:+sp,s:+sc,fly:fx!==''?[+fx,+fy,+fs]:null,u:-1}}),
-  bk:$$('.bk',s),ses:$$('.ses',s),dome:$('.dome',s),steam:$('.steam',s),heat:$('.heat',s),burst:$('.burst',s),lid:$('.lid',s),puff:$('.puff',s),k:-1}));
+  bk:$$('.bk',s),ses:$$('.ses',s),dome:$('.dome',s),steam:$('.steam',s),heat:$('.heat',s),burst:$('.burst',s),lid:$('.lid',s),puff:$('.puff',s),pot:$('.pot',s),svg:s,k:-1}));
 function cook(i,k){
   const q=kits[i]; if(q.k===k)return; q.k=k;
   for(const p of q.ps){const u=clamp((k-p.t)/p.d); if(u===p.u)continue; p.u=u;
@@ -488,7 +553,7 @@ function cook(i,k){
     if(p.fly){const e=1-Math.pow(1-u,3);x=p.fly[0]+(x-p.fly[0])*e;y=p.fly[1]+(y-p.fly[1])*e-Math.sin(u*Math.PI)*46;s=p.fly[2]+(s-p.fly[2])*e}
     else y-=u<.78?(1-(u/.78)**2)*560:Math.sin((u-.78)/.22*Math.PI)*9;
     p.e.setAttribute('transform',`translate(${f(x)} ${f(y)}) rotate(${f(p.r+(1-u)*p.sp)}) scale(${s.toFixed(3)})`)}
-  const bake=clamp((k-[0,.48,.52,.45,0,0][i])/.2), end=clamp((k-.86)/.14);
+  const bake=clamp((k-[0,.48,.52,.45][i]??0)/.2), end=clamp((k-.86)/.14);
   q.bk.forEach(e=>e.setAttribute('opacity',bake));
   q.ses.forEach(e=>e.setAttribute('opacity',clamp((k-.4)/.08)));
   if(q.dome){const d=ease(clamp((k-.42)/.2));q.dome.setAttribute('transform',`translate(0 ${f(408*(1-d))}) scale(1 ${d.toFixed(3)})`);q.dome.style.display=d?'':'none'}
@@ -499,6 +564,7 @@ function cook(i,k){
     q.lid.style.display=on>.002?'':'none';
     q.lid.setAttribute('transform',`translate(${f(up*160)} ${f(-(1-on)*620+(on===1?Math.sin(k*260)*3:0))}) rotate(${f(up*16)} 300 330)`);
     q.puff.setAttribute('opacity',f(Math.min(clamp((k-.44)/.06),clamp((.8-k)/.08))))}
+  if(q.pot)pourTea(q,k);
   const b=q.burst;if(!b)return;const w=Math.max(0,1-Math.abs(k-b.dataset.at)/.11),v=Math.sin(w*Math.PI/2);
   b.style.display=v>.01?'':'none';
   b.setAttribute('transform',`translate(${b.dataset.x} ${b.dataset.y}) scale(${(.7+.3*v).toFixed(3)} ${v.toFixed(3)}) translate(${-b.dataset.x} ${-b.dataset.y})`);
@@ -519,7 +585,7 @@ function layout(){
   if(tall){box(L,-W/2,-H);box(R,-W/2,0);box($('#bl'),-W/2,-H,9);box($('#br'),-W/2,0,9)}
   else{box(L,-W,-H/2);box(R,0,-H/2);box($('#bl'),-W,-H/2,9);box($('#br'),0,-H/2,9)}
   const slim=W/H>1.05;
-  $$('.sc').forEach(s=>s.setAttribute('viewBox',s.classList.contains('cv')?(slim?'0 0 600 470':'0 0 600 700'):slim&&s.parentNode.classList.contains('table')?'0 98 600 602':slim?'0 205 600 420':'0 0 600 700'));
+  $$('.sc').forEach(s=>s.setAttribute('viewBox',s.classList.contains('cv')?(slim?'0 0 600 470':'0 0 600 700'):slim&&s.parentNode.classList.contains('table')?'0 22 600 640':slim?'0 205 600 420':'0 0 600 700'));
   $('.table svg').setAttribute('preserveAspectRatio','xMidYMid '+(slim?'meet':'slice'));
   $('.cv',R).setAttribute('preserveAspectRatio','none');$('.vt').style.display=slim?'none':'';$('.vs').style.display=slim?'':'none';
   $('#run').style.height=(total+1)*VH+'px';
@@ -586,7 +652,7 @@ function draw(p){
   const now=flip!==null&&flip>.5?to:s; if(now!==cur){cur=now;$$('[data-spread]').forEach(b=>b.setAttribute('aria-current',+b.dataset.spread===cur));{const n=$('#tabs'),b=n.children[cur-1];if(b)n.scrollTo({left:b.offsetLeft-(n.clientWidth-b.offsetWidth)/2,behavior:still.matches?'auto':'smooth'})}$('#prev').disabled=cur===0;$('#next').disabled=cur===END}
   const t=T[S.lang]; let msg='',lvl=0;
   if(cur===0)msg=t.scroll; else if(cur===END){msg=t.bag;lvl=1}
-  else{lvl=flip===null||leap?k:(cur===s?1:0);const m=marks[cur-1];let j=0;m.forEach((v,x)=>{if(lvl>=v)j=x});msg=lvl<.01?t.cook:lvl>.985?t.done:t.d[cur-1].s[j]}
+  else{lvl=flip===null||leap?k:(cur===s?1:0);const m=marks[cur-1];let j=0;m.forEach((v,x)=>{if(lvl>=v)j=x});msg=lvl<.01?(cur>5?t.prep:t.cook):lvl>.985?(cur===7?t.sip:t.done):t.d[cur-1].s[j]}
   if(msg!==say){say=msg;$('#say').textContent=msg}
   $('#tea').setAttribute('y',f(34-lvl*25));
 }
@@ -640,6 +706,7 @@ function words(){
   $$('.dish',L).forEach((e,i)=>{const d=t.d[i];
     $$('[data-t]',e).forEach(x=>x.textContent=d[x.dataset.t]);
     $('.price span',e).textContent=`${money(price[i])} ${t.sum}`; $('.price small',e).textContent=d.u;
+    $('h2',e).style.setProperty('--k',Math.min(1,9/d.n.length).toFixed(2));
     const o=$('.opts',e);o.ariaLabel=t.choose;o.innerHTML=d.o.map((n,j)=>`<button data-o="${j}" aria-pressed="${S.opt[i]===j}">${n}</button>`).join('');
     $('.add',e).textContent=t.add; $$('.qty button',e).forEach((b,j)=>b.ariaLabel=j?t.more:t.less);
     scenes[i].ariaLabel=d.n; scenes[i].dataset.opt=S.opt[i]});
