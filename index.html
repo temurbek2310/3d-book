@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dasturxon menu book</title>
-<meta name="claude:search" content="An interactive 3D restaurant menu book for Uzbek food. Scrolling opens the cover, bends and turns the pages, and cooks three illustrated dishes: osh, somsa and shashlik. Visitors choose a style or filling, add dishes to an order and see the table fill up. Crimson, cobalt, turquoise and saffron with suzani, tile and ikat patterns; in Uzbek, Russian and English.">
+<meta name="claude:search" content="An interactive 3D restaurant menu book for Uzbek food. Scrolling opens the cover, bends and turns the pages, and cooks six illustrated dishes: osh, somsa, shashlik, manti, lagman and achichuk. Visitors choose a style or filling, add dishes to an order and see the table fill up. Crimson, cobalt, turquoise and saffron with suzani, tile and ikat patterns; in Uzbek, Russian and English.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Yeseva+One&display=swap">
 <style>
@@ -30,8 +30,9 @@ h1,h2,p,ul{margin:0;padding:0}
 /* top bar */
 header{position:absolute;z-index:5;inset:0 0 auto;height:var(--top);padding:0 max(20px,2.5vw);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:var(--white);background:#6f0c24;border-bottom:3px dotted #f2a91f}
 .brand{font:24px/1 var(--serif);justify-self:start;min-height:44px}
-#tabs{display:flex;gap:6px}
-#tabs button{min-height:44px;padding:0 18px;border-radius:22px;font-weight:500}
+#tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:relative}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:22px;font-weight:500}
 #tabs button[aria-current=true]{background:var(--white);color:var(--cloth)}
 .tools{justify-self:end;display:flex;gap:8px;align-items:center}
 #lang{appearance:none;height:44px;padding:0 14px;border:1px solid #ffffff66;border-radius:22px;background:transparent;font-size:16px;font-weight:500;text-align:center}
@@ -82,7 +83,7 @@ footer>button svg{width:20px}
 .dish{display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,3cqh,24px);padding:13cqh 10cqw 6cqh}
 .dish>*,.order>*{flex-shrink:0}
 .dish>svg.band{inset:0 0 auto;height:7.5cqh}
-.dish .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:16px}
+.dish .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:clamp(2px,1.4cqh,10px) 16px}
 .dish h2{font:400 clamp(34px,16cqmin,84px)/1 var(--serif);color:var(--crimson)}
 .price{font:400 clamp(20px,5.6cqmin,30px)/1.1 var(--serif);white-space:nowrap}
 .price small{font:400 14px var(--sans);color:var(--soft)}
@@ -161,7 +162,7 @@ footer>button svg{width:20px}
 
 @media(max-width:760px){
   :root{--top:56px;--foot:60px}
-  header{padding:0 10px;grid-template-columns:auto 1fr}
+  header{padding:0 10px;gap:8px;grid-template-columns:minmax(0,1fr) auto}
   .brand{display:none}
   #tabs{gap:0}
   #tabs button{padding:0 11px;font-size:15px}
@@ -180,7 +181,7 @@ footer>button svg{width:20px}
     <nav id="tabs"></nav>
     <div class="tools">
       <select id="lang" aria-label="Language"><option value="en">EN</option><option value="uz">UZ</option><option value="ru">RU</option></select>
-      <button id="bag" data-spread="4"><svg viewBox="0 0 36 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M4 12h28l-2 23H6zM12 15V9a6 6 0 0 1 12 0v6"/></svg><span id="count"></span></button>
+      <button id="bag" data-spread="7"><svg viewBox="0 0 36 38" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M4 12h28l-2 23H6zM12 15V9a6 6 0 0 1 12 0v6"/></svg><span id="count"></span></button>
     </div>
   </header>
   <main id="book">
@@ -203,33 +204,43 @@ const still=matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- words ---------- */
 const T={
-en:{sub:'Three dishes from an Uzbek table',open:'Open the menu',add:'Add to order',order:'Your order',none:'Nothing here yet. Turn back a page and add a dish.',total:'Total',show:'Show to the waiter',ready:'Ready. Hand this page to your waiter.',edit:'Change the order',note:'Sample menu and prices.',sum:'soʻm',
+en:{sub:'Six dishes from an Uzbek table',open:'Open the menu',add:'Add to order',order:'Your order',none:'Nothing here yet. Turn back a page and add a dish.',total:'Total',show:'Show to the waiter',ready:'Ready. Hand this page to your waiter.',edit:'Change the order',note:'Sample menu and prices.',sum:'soʻm',
  scroll:'Scroll to open',cook:'Scroll to cook',done:'Ready to eat',prev:'Previous page',next:'Next page',less:'Fewer',more:'More',bag:'Your order',choose:'Choose',
  d:[{n:'Osh',p:'Rice steamed over beef, onion and yellow carrot in a cast-iron qozon, finished with whole garlic.',m:'One lagan, enough for two. Contains beef and garlic.',u:'per lagan',o:['Tashkent style','Samarkand style'],s:['Onion','Beef','Yellow carrot','Rice','Garlic and chilli','Steaming']},
     {n:'Somsa',p:'Layered dough folded around onion and filling, then baked stuck to the wall of a clay tandir.',m:'Baked to order. Contains wheat and sesame.',u:'each',o:['Beef','Lamb','Pumpkin'],s:['Onto the tandir wall','Sesame','Baking','Out of the fire']},
-    {n:'Shashlik',p:'Skewers turned over hot coals, served with raw onion, herbs and a splash of vinegar.',m:'Grilled over coals. Contains meat and onion.',u:'per skewer',o:['Beef','Lamb','Minced'],s:['Threading the meat','Over the coals','Onion and herbs']}]},
-uz:{sub:'Oʻzbek dasturxonidan uch taom',open:'Menyuni ochish',add:'Buyurtmaga qoʻshish',order:'Buyurtmangiz',none:'Hozircha boʻsh. Bir varaq orqaga qaytib, taom qoʻshing.',total:'Jami',show:'Ofitsiantga koʻrsatish',ready:'Tayyor. Shu sahifani ofitsiantga koʻrsating.',edit:'Oʻzgartirish',note:'Menyu va narxlar namuna uchun.',sum:'soʻm',
+    {n:'Shashlik',p:'Skewers turned over hot coals, served with raw onion, herbs and a splash of vinegar.',m:'Grilled over coals. Contains meat and onion.',u:'per skewer',o:['Beef','Lamb','Minced'],s:['Threading the meat','Over the coals','Onion and herbs']},
+    {n:'Manti',p:'Thin dough parcels of chopped filling and onion, steamed in a stacked qasqon and topped with thick yogurt.',m:'Four pieces. Contains wheat and milk.',u:'per portion',o:['Beef','Pumpkin'],s:['Filling the steamer','Lid on, steaming','Lid off','Yogurt and herbs']},
+    {n:'Lagman',p:'Hand-pulled noodles with beef, sweet pepper and tomato, in a rich broth or fried in the qozon.',m:'One deep bowl. Contains wheat, beef and egg.',u:'per bowl',o:['In broth','Fried'],s:['Noodles','Beef','Sweet pepper','Herbs','Steaming']},
+    {n:'Achichuk',p:'Tomato and onion sliced paper-thin with basil and salt. The classic partner to osh.',m:'One plate to share. No meat.',u:'per plate',o:['Mild','With chilli'],s:['Tomato','Onion','Basil and salt']}]},
+uz:{sub:'Oʻzbek dasturxonidan olti taom',open:'Menyuni ochish',add:'Buyurtmaga qoʻshish',order:'Buyurtmangiz',none:'Hozircha boʻsh. Bir varaq orqaga qaytib, taom qoʻshing.',total:'Jami',show:'Ofitsiantga koʻrsatish',ready:'Tayyor. Shu sahifani ofitsiantga koʻrsating.',edit:'Oʻzgartirish',note:'Menyu va narxlar namuna uchun.',sum:'soʻm',
  scroll:'Ochish uchun aylantiring',cook:'Pishirish uchun aylantiring',done:'Tayyor, osh boʻlsin!',prev:'Oldingi sahifa',next:'Keyingi sahifa',less:'Kamaytirish',more:'Koʻpaytirish',bag:'Buyurtmangiz',choose:'Tanlang',
  d:[{n:'Osh',p:'Choʻyan qozonda mol goʻshti, piyoz va sariq sabzi ustida dimlangan guruch, ustida butun sarimsoq.',m:'Bir lagan, ikki kishiga yetadi. Tarkibida mol goʻshti va sarimsoq bor.',u:'bir lagan',o:['Toshkentcha','Samarqandcha'],s:['Piyoz','Mol goʻshti','Sariq sabzi','Guruch','Sarimsoq va qalampir','Damlanmoqda']},
     {n:'Somsa',p:'Piyozli masalliq solingan qatlama xamir, loy tandir devoriga yopib pishiriladi.',m:'Buyurtmaga pishiriladi. Tarkibida bugʻdoy va kunjut bor.',u:'bir dona',o:['Mol goʻshti','Qoʻy goʻshti','Qovoq'],s:['Tandirga yopamiz','Kunjut','Pishmoqda','Tandirdan uzamiz']},
-    {n:'Shashlik',p:'Choʻgʻ ustida aylantirib pishirilgan sixlar, piyoz, koʻkat va sirka bilan.',m:'Choʻgʻda pishiriladi. Tarkibida goʻsht va piyoz bor.',u:'bir six',o:['Mol goʻshti','Qoʻy goʻshti','Qiyma'],s:['Goʻshtni sixga tortamiz','Choʻgʻ ustida','Piyoz va koʻkat']}]},
-ru:{sub:'Три блюда с узбекского стола',open:'Открыть меню',add:'В заказ',order:'Ваш заказ',none:'Пока пусто. Вернитесь на страницу назад и добавьте блюдо.',total:'Итого',show:'Показать официанту',ready:'Готово. Покажите эту страницу официанту.',edit:'Изменить заказ',note:'Меню и цены для примера.',sum:'сум',
+    {n:'Shashlik',p:'Choʻgʻ ustida aylantirib pishirilgan sixlar, piyoz, koʻkat va sirka bilan.',m:'Choʻgʻda pishiriladi. Tarkibida goʻsht va piyoz bor.',u:'bir six',o:['Mol goʻshti','Qoʻy goʻshti','Qiyma'],s:['Goʻshtni sixga tortamiz','Choʻgʻ ustida','Piyoz va koʻkat']},
+    {n:'Manti',p:'Yupqa xamirga oʻralgan piyozli masalliq, qasqonda bugʻda pishiriladi va ustiga qatiq solinadi.',m:'Toʻrt dona. Tarkibida bugʻdoy va sut bor.',u:'bir porsiya',o:['Mol goʻshti','Qovoq'],s:['Qasqonga teramiz','Bugʻda pishmoqda','Qopqogʻini ochamiz','Qatiq va koʻkat']},
+    {n:'Lagʻmon',p:'Qoʻlda choʻzilgan xamir, mol goʻshti, bulgʻor qalampiri va pomidor bilan, shoʻrvali yoki qovurilgan.',m:'Bir kosa. Tarkibida bugʻdoy, mol goʻshti va tuxum bor.',u:'bir kosa',o:['Shoʻrvali','Qovurma'],s:['Choʻzma xamir','Mol goʻshti','Bulgʻor qalampiri','Koʻkat','Damlanmoqda']},
+    {n:'Achichuk',p:'Yupqa toʻgʻralgan pomidor va piyoz, rayhon va tuz bilan. Oshning eng yaqin hamrohi.',m:'Bir likopcha. Goʻshtsiz.',u:'bir likopcha',o:['Achchiqsiz','Achchiq'],s:['Pomidor','Piyoz','Rayhon va tuz']}]},
+ru:{sub:'Шесть блюд с узбекского стола',open:'Открыть меню',add:'В заказ',order:'Ваш заказ',none:'Пока пусто. Вернитесь на страницу назад и добавьте блюдо.',total:'Итого',show:'Показать официанту',ready:'Готово. Покажите эту страницу официанту.',edit:'Изменить заказ',note:'Меню и цены для примера.',sum:'сум',
  scroll:'Листайте, чтобы открыть',cook:'Листайте, чтобы готовить',done:'Готово, приятного аппетита',prev:'Предыдущая страница',next:'Следующая страница',less:'Меньше',more:'Больше',bag:'Ваш заказ',choose:'Выберите',
  d:[{n:'Плов',p:'Рис, томлённый в чугунном казане с говядиной, луком и жёлтой морковью, с целыми головками чеснока.',m:'Один ляган, хватит на двоих. Содержит говядину и чеснок.',u:'за ляган',o:['По-ташкентски','По-самаркандски'],s:['Лук','Говядина','Жёлтая морковь','Рис','Чеснок и перец','Томится']},
     {n:'Самса',p:'Слоёное тесто с луком и начинкой, испечённое на стенке глиняного тандыра.',m:'Печём под заказ. Содержит пшеницу и кунжут.',u:'за штуку',o:['Говядина','Баранина','Тыква'],s:['На стенку тандыра','Кунжут','Выпекается','Из огня']},
-    {n:'Шашлык',p:'Шампуры на раскалённых углях, с сырым луком, зеленью и каплей уксуса.',m:'Готовим на углях. Содержит мясо и лук.',u:'за шампур',o:['Говядина','Баранина','Молотое'],s:['Нанизываем мясо','Над углями','Лук и зелень']}]}
+    {n:'Шашлык',p:'Шампуры на раскалённых углях, с сырым луком, зеленью и каплей уксуса.',m:'Готовим на углях. Содержит мясо и лук.',u:'за шампур',o:['Говядина','Баранина','Молотое'],s:['Нанизываем мясо','Над углями','Лук и зелень']},
+    {n:'Манты',p:'Тонкое тесто с рубленой начинкой и луком, приготовленное на пару в каскане, сверху густой катык.',m:'Четыре штуки. Содержит пшеницу и молоко.',u:'за порцию',o:['Говядина','Тыква'],s:['Укладываем в каскан','Готовится на пару','Снимаем крышку','Катык и зелень']},
+    {n:'Лагман',p:'Тянутая вручную лапша с говядиной, сладким перцем и томатами, в наваристом бульоне или жареная.',m:'Одна глубокая миска. Содержит пшеницу, говядину и яйцо.',u:'за миску',o:['С бульоном','Жареный'],s:['Лапша','Говядина','Сладкий перец','Зелень','Настаивается']},
+    {n:'Ачичук',p:'Тонко нарезанные помидоры и лук с базиликом и солью. Классическая пара к плову.',m:'Одна тарелка на стол. Без мяса.',u:'за тарелку',o:['Неострый','С острым перцем'],s:['Помидоры','Лук','Базилик и соль']}]}
 };
-const price=[90000,14000,24000], marks=[[0,.12,.26,.4,.62,.8],[0,.36,.48,.72],[0,.5,.76]];
+const price=[90000,14000,24000,36000,42000,18000], N=price.length, END=N+1, all=[...price.keys()];
+const marks=[[0,.12,.26,.4,.62,.8],[0,.36,.48,.72],[0,.5,.76],[0,.36,.66,.76],[0,.36,.52,.68,.8],[0,.42,.68]];
 
 /* ---------- saved state ---------- */
-let S={lang:'en',opt:[0,0,0],cart:{}};
+let S={lang:'en',opt:all.map(()=>0),cart:{}};
 try{const o=JSON.parse(localStorage.getItem('dasturxon')||'{}');
   if(T[o.lang])S.lang=o.lang;
-  if(Array.isArray(o.opt))S.opt=[0,1,2].map(i=>T.en.d[i].o[o.opt[i]]?+o.opt[i]:0);
-  for(const [k,v] of Object.entries(o.cart||{}))if(/^[0-2]-[0-2]$/.test(k)&&T.en.d[k[0]].o[k[2]]&&v>0)S.cart[k]=Math.min(99,v|0);
+  if(Array.isArray(o.opt))S.opt=all.map(i=>T.en.d[i].o[o.opt[i]]?+o.opt[i]:0);
+  for(const [k,v] of Object.entries(o.cart||{}))if(/^\d-\d$/.test(k)&&T.en.d[k[0]]?.o[k[2]]&&v>0)S.cart[k]=Math.min(99,v|0);
 }catch{}
 const save=()=>{try{localStorage.setItem('dasturxon',JSON.stringify(S))}catch{}};
-const qty=[1,1,1]; let final=false;
+const qty=all.map(()=>1); let final=false;
 
 /* ---------- drawing kit ---------- */
 let seed=7; const rnd=(a=0,b=1)=>{seed=(seed*16807)%2147483647;return a+(b-a)*seed/2147483647}, pick=a=>a[Math.floor(rnd(0,a.length))];
@@ -259,6 +270,7 @@ const defs=`<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 <radialGradient id="gOven" cy=".85" r=".95"><stop offset="0" stop-color="#ffb02e"/><stop offset=".35" stop-color="#e2521b"/><stop offset=".75" stop-color="#7b1f14"/><stop offset="1" stop-color="#46120f"/></radialGradient>
 <linearGradient id="gNiche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2069"/><stop offset="1" stop-color="#1d50a8"/></linearGradient>
 <linearGradient id="gBaked" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#e79a35"/><stop offset="1" stop-color="#ad5a1b"/></linearGradient>
+<linearGradient id="gPot" x1="0" x2="1"><stop offset="0" stop-color="#8c99a8"/><stop offset=".22" stop-color="#f3f7fa"/><stop offset=".5" stop-color="#b4c0cb"/><stop offset="1" stop-color="#66737f"/></linearGradient>
 <linearGradient id="gSteel" x1="0" x2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8b93a6"/></linearGradient>
 <pattern id="pTile" width="84" height="84" patternUnits="userSpaceOnUse"><rect width="84" height="84" fill="#19a7ae"/>
  ${[[42,42],[0,0],[84,0],[0,84],[84,84]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><path d="M-29-29H29V29H-29z" fill="${i?C.cob:C.w}"/><path d="M-29-29H29V29H-29z" transform="rotate(45)" fill="${i?C.cob:C.w}"/><path d="M-19-19H19V19H-19z" fill="${i?C.saf:C.cob}"/><path d="M-19-19H19V19H-19z" transform="rotate(45)" fill="${i?C.saf:C.cob}"/><circle r="9" fill="${i?C.cr:C.tq}"/></g>`).join('')}</pattern>
@@ -362,43 +374,112 @@ function shash(){
   ${sk}<g class="burst" data-at=".62" data-x="300" data-y="540">${[60,130,205,280,355,430,505,560].map((x,i)=>flame(x,545,98,270+(i%3)*60)).join('')}</g>${top}${steam(300,330)}`;
 }
 
+/* ---- manti ---- */
+const mantiOne=()=>`<path d="M-44 14C-54-8-36-30-14-28-4-36 8-36 16-28 38-30 54-8 44 14 40 34-40 34-44 14z" transform="translate(2 8)" fill="#5d6b78" opacity=".55"/><path d="M-44 10C-54-10-36-30-14-28-4-36 8-36 16-28 38-30 54-10 44 10 40 30-40 30-44 10z" fill="#fff4dc"/><path d="M-44 10C-40 30 40 30 44 10 30 20-28 21-44 10z" fill="#e3c596"/><g class="bk" opacity="0"><path d="M-44 10C-54-10-36-30-14-28-4-36 8-36 16-28 38-30 54-10 44 10 40 30-40 30-44 10z" fill="#f7dfae" opacity=".8"/><path d="M-37-4C-34-16-26-21-17-21" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></g><g class="o-0"><ellipse cy="-6" rx="13" ry="8" fill="#8a4630"/></g><g class="o-1"><ellipse cy="-6" rx="13" ry="8" fill="#f08a1c"/></g><path d="M-10-10C-22-18-26-18-32-24M10-10C22-18 26-18 32-24M-11-2C-24 4-28 8-34 16M11-2C24 4 28 8 34 16M0-14V-30M0 2V20" stroke="#c49b62" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+const herb=`<path d="M-14 9C-4 4 4 0 13-10" stroke="#2f7a3c" stroke-width="3.500" fill="none" stroke-linecap="round"/><g fill="#4fa645"><circle cx="13" cy="-11" r="6"/><circle cx="3" cy="-7" r="6"/><circle cx="8" cy="3" r="6"/><circle cx="-5" cy="1" r="5"/></g>`;
+const roundels=(a,b,c,d,e)=>[[50,70,1],[550,70,1],[300,10,.8],[20,330,.8],[580,330,.8]].map(([x,y,q])=>`<g transform="translate(${x} ${y}) scale(${q})">${suzani(a,b,c,d,e)}</g>`).join('');
+function mantiScene(){
+  let g='',top='';
+  const at=[...[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4+.39;return [300+Math.cos(a)*158,366+Math.sin(a)*56]}),[256,362],[344,368]].sort((a,b)=>a[1]-b[1]);
+  at.forEach(([x,y],i)=>g+=P(mantiOne(),x,y,i*.022,.1,{r:rnd(-7,7),spin:rnd(-60,60),s:.98}));
+  at.forEach(([x,y])=>top+=P(`<path d="M-24 2C-26-12-8-17 2-13 16-18 28-8 23 4 14 14-18 15-24 2z" fill="#d5dfe6"/><path d="M-23-1C-24-13-8-18 2-14 15-18 26-9 21 1 12 9-17 11-23-1z" fill="#fff"/>`,x,y-12,rnd(.76,.82),.09,{spin:0}));
+  many(26,()=>{const q=pick(at);return [q[0]+rnd(-26,26),q[1]+rnd(-24,8)]}).forEach(([x,y])=>top+=P(herb,x,y,rnd(.83,.9),.09,{r:rnd(-90,90),s:.8}));
+  const holes=Array.from({length:60},()=>{const a=rnd(0,6.3),q=Math.sqrt(rnd());return `<ellipse cx="${f(300+Math.cos(a)*q*195)}" cy="${f(372+Math.sin(a)*q*66)}" rx="6" ry="3" fill="#4c5968"/>`}).join('');
+  const tier=(y,h)=>`<path d="M62 ${y}V${y+h}A238 84 0 0 0 538 ${y+h}V${y}z" fill="url(#gPot)"/><path d="M62 ${y+h}A238 84 0 0 0 538 ${y+h}" fill="none" stroke="#5d6a7a" stroke-width="7"/><path d="M62 ${y+h-9}A238 84 0 0 0 538 ${y+h-9}" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>`;
+  return `<rect width="600" height="720" fill="#0f8f98"/>${roundels('#0b7780','#0a6b75','#8fe0dc','#16a5ad','#f2a91f')}
+  <path d="M0 640H600V720H0z" fill="#0a4d56"/><g>${[140,200,260,320,380,440].map((x,i)=>flame(x,712,58,70+(i%2)*24)).join('')}</g>
+  ${tier(460,128)}${tier(372,92)}
+  <path d="M60 430c-40 2-40 44 4 42M540 430c40 2 40 44-4 42" fill="none" stroke="#33404e" stroke-width="13" stroke-linecap="round"/>
+  <ellipse cx="300" cy="372" rx="240" ry="88" fill="#eef3f7"/><ellipse cx="300" cy="374" rx="226" ry="79" fill="#7d8b9a"/><ellipse cx="300" cy="378" rx="218" ry="73" fill="#a9b5c1"/>${holes}
+  ${g}${top}<g class="lid" style="display:none"><path d="M56 372C70 236 530 236 544 372A244 90 0 0 1 56 372z" fill="url(#gPot)"/><path d="M56 372A244 90 0 0 0 544 372" fill="none" stroke="#5d6a7a" stroke-width="7"/><path d="M112 344C130 296 190 276 246 270" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".85"/><path d="M272 272c-4-46 60-46 56 0" fill="none" stroke="#33404e" stroke-width="14"/><ellipse cx="300" cy="274" rx="42" ry="10" fill="#5d6a7a"/></g>
+  <g class="puff" opacity="0">${[[70,330],[530,330],[180,270],[420,270],[300,240]].map(([x,y])=>`<ellipse class="st" cx="${x}" cy="${y}" rx="86" ry="78" fill="url(#gSt)"/>`).join('')}</g>${steam(300,290)}`;
+}
+
+/* ---- lagman ---- */
+const pepper=c=>`<path d="M-24 6C-14-14 14-16 25 2" stroke="#7d1420" stroke-width="13" fill="none" stroke-linecap="round" opacity=".5" transform="translate(1 4)"/><path d="M-24 6C-14-14 14-16 25 2" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-17-2C-8-12 6-12 14-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>`;
+const hill=(m=.84)=>{const u=rnd(-m,m),h=Math.sqrt(1-u*u);return [300+u*200,(384-72*h)+rnd(.05,1)*(122*h)]};
+const strands=(n,a,b)=>{let o='';for(let i=0;i<n;i++){const [x,y]=hill(.62),w=rnd(46,96)*(i%2?1:-1),h=rnd(14,34);const d=`M${f(x-w/2)} ${f(y)}c${f(w*.2)} ${f(-h)} ${f(w*.6)} ${f(-h)} ${f(w*.75)} 0s${f(-w*.35)} ${f(h*.9)} ${f(-w*.6)} ${f(h*.35)}`;o+=`<path d="${d}" stroke="${b}" stroke-width="11"/><path d="${d}" stroke="${a}" stroke-width="7"/>`}return `<g fill="none" stroke-linecap="round">${o}</g>`};
+function lagman(){
+  let g='';
+  for(let i=0;i<10;i++)g+=P(`<g class="o-0">${strands(9,'#fff0c4','#d9ab5e')}</g><g class="o-1">${strands(9,'#f3c069','#a8642a')}</g>`,0,0,.03+i*.026,.11,{spin:0});
+  const up=()=>{const p=hill(.66);return [p[0],p[1]-6]};
+  many(12,up).forEach(([x,y])=>g+=P(beef(.95),x,y,rnd(.36,.44),.09,{r:rnd(-30,30)}));
+  many(20,up).forEach(([x,y],i)=>g+=P(pepper(['#e0262f','#ffb21f','#3f9b46'][i%3]),x,y,rnd(.52,.6),.09,{r:rnd(-90,90),s:.95}));
+  let egg='';many(12,up).forEach(([x,y])=>egg+=P(`<path d="M-24 0L22-7 25 3-21 11z" fill="#ffd64a" stroke="#d99a1c" stroke-width="3" stroke-linejoin="round"/>`,x,y,rnd(.62,.68),.08,{r:rnd(-60,60)}));
+  g+=`<g class="o-1">${egg}</g>`;
+  many(20,up).forEach(([x,y])=>g+=P(herb,x,y,rnd(.68,.76),.09,{r:rnd(-90,90)}));
+  const petals=[0,1,2,3,4,5,6].map(i=>{const a=(i-3)*.36,x=300+Math.sin(a)*226,w=Math.cos(a);return `<g transform="translate(${f(x)} ${f(490+Math.cos(a)*20)}) scale(${f(w)} 1)"><path d="M0-42C-34-18-30 22 0 42 30 22 34-18 0-42z" fill="${C.cob}"/><path d="M0-24C-16-10-14 10 0 24 14 10 16-10 0-24z" fill="${C.tq}"/><circle r="6" fill="${C.w}"/></g>`}).join('');
+  return `<rect width="600" height="720" fill="#e0532f"/>${roundels('#c9431f','#b93a1b','#ffc36b','#ea6a40','#8e1630')}
+  <path d="M0 540C160 516 440 516 600 540V720H0z" fill="${C.cob}"/><path d="M0 558C160 534 440 534 600 558" stroke="${C.saf}" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round" fill="none"/>
+  <ellipse cx="310" cy="640" rx="190" ry="30" fill="#0c1b4f"/><path d="M208 612H392L380 648H220z" fill="#d9dfe9"/>
+  <path d="M52 388C62 560 190 628 300 628S538 560 548 388z" fill="${C.w}"/><path d="M548 388C538 560 410 628 300 628 420 606 486 520 494 388z" fill="#cfd8e6"/>
+  <path d="M60 436C190 522 410 522 540 436" fill="none" stroke="${C.cob}" stroke-width="9"/>${petals}<path d="M118 552C220 616 380 616 482 552" fill="none" stroke="${C.cob}" stroke-width="7"/>
+  <ellipse cx="300" cy="388" rx="250" ry="88" fill="${C.cob}"/><ellipse cx="300" cy="388" rx="241" ry="82" fill="${C.w}"/><ellipse cx="300" cy="394" rx="226" ry="72" fill="#d5dceb"/>
+  <g class="o-0"><ellipse cx="300" cy="400" rx="216" ry="64" fill="#b63d14"/><ellipse cx="296" cy="397" rx="208" ry="58" fill="#dd6a1f"/>${Array.from({length:22},()=>{const a=rnd(0,6.3);return `<ellipse cx="${f(300+Math.cos(a)*rnd(150,198))}" cy="${f(398+Math.sin(a)*rnd(42,52))}" rx="${f(rnd(5,12))}" ry="${f(rnd(2,4))}" fill="#ffb648"/>`}).join('')}</g><g class="o-1"><ellipse cx="300" cy="404" rx="196" ry="54" fill="#a96a35" opacity=".5"/></g>
+  ${g}${steam(300,280)}`;
+}
+
+/* ---- achichuk ---- */
+const tomato=()=>`<g transform="scale(1 .8)"><circle r="45" cy="6" fill="#8c1420"/><circle r="45" fill="#e0262f"/><circle r="38" fill="#ff6a55"/>${ring(5,()=>`<path d="M0-8C-17-14-16-32 0-34 16-32 17-14 0-8z" fill="#c9202b"/><circle cx="-5" cy="-22" r="2.600" fill="#ffe08a"/><circle cx="5" cy="-20" r="2.600" fill="#ffe08a"/><circle cy="-28" r="2.600" fill="#ffe08a"/>`)}</g><path d="M-33-16C-26-28-14-34-2-35" stroke="#ffd3c4" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>`;
+const slip=`<ellipse rx="34" ry="21" fill="none" stroke="#a63a78" stroke-width="9"/><ellipse rx="33" ry="20" fill="none" stroke="#fff0f7" stroke-width="5"/><ellipse rx="21" ry="12" fill="none" stroke="#e3a6c8" stroke-width="4"/>`;
+const basil=`<path d="M0 22C-22 12-20-14 0-28 20-14 22 12 0 22z" fill="#5b2a5f"/><path d="M0 22C-22 12-20-14 0-28z" fill="#7d4183"/><path d="M0 18V-20" stroke="#c493c6" stroke-width="2.500"/>`;
+const whole=(x,y,q)=>`<g transform="translate(${x} ${y}) scale(${q})"><circle r="60" fill="#a8182a"/><circle r="56" cx="-3" cy="-4" fill="#e0262f"/><path d="M-38-20C-32-36-20-44-6-46" stroke="#ff9d8a" stroke-width="9" fill="none" stroke-linecap="round"/>${ring(5,()=>`<path d="M0-46C-10-52-9-66 0-78 9-66 10-52 0-46z" transform="translate(0 0) scale(.62 .9)" fill="#4fa645"/>`).replace(/^/,'<g transform="translate(4 -50) scale(.5 .3)">')}</g></g>`;
+function achichuk(){
+  let g='',hot='';
+  const spot=(m)=>{const a=rnd(0,6.28),q=Math.sqrt(rnd())*m;return [300+Math.cos(a)*q*196,430+Math.sin(a)*q*88-(1-q)*44]};
+  many(30,()=>spot(.86)).forEach(([x,y],i)=>g+=P(tomato(),x,y,.01+(i%10)*.03,.1,{r:rnd(-25,25),s:1.05}));
+  many(20,()=>spot(.8)).forEach(([x,y])=>g+=P(slip,x,y-6,rnd(.42,.56),.1,{r:rnd(-50,50),s:1.05}));
+  many(9,()=>spot(.75)).forEach(([x,y])=>g+=P(basil,x,y-8,rnd(.68,.76),.1,{r:rnd(-120,120),s:1.1}));
+  many(5,()=>spot(.66)).forEach(([x,y])=>hot+=P(chilli,x,y-8,rnd(.7,.78),.1,{r:rnd(-60,60),s:.8}));
+  many(60,()=>spot(.95)).forEach(([x,y])=>g+=P(`<rect x="-3" y="-3" width="6" height="6" rx="1" fill="#fff"/>`,x,y-6,rnd(.78,.88),.09));
+  const leaves=[[70,20,150],[190,-10,190],[330,-14,172],[460,-6,196],[560,40,214]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(1.500)">${sprig('#4d9a5f','#f2a91f')}</g>`).join('');
+  return `<rect width="600" height="720" fill="#2b7047"/>${leaves}
+  <path d="M0 330H600V720H0z" fill="${C.w}"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*86-20} 330L${i*108-98} 720h54L${i*86+22} 330z" fill="#dbe9e2"/>`).join('')}<path d="M0 330H600" stroke="${C.cr}" stroke-width="9"/><path d="M0 345H600" stroke="${C.saf}" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/>
+  ${whole(112,276,1.05)}${whole(210,262,.92)}${whole(500,270,1.12)}
+  <g transform="translate(394 262)"><path d="M0-86C-8-58-66-44-66 6-64 60 64 60 66 6 66-44 8-58 0-86z" fill="#8d2a63"/><path d="M-6-60C-40-34-46 10-24 44M8-60C36-34 44 10 26 44M0-64V50" stroke="#d58ab8" stroke-width="4" fill="none"/></g>
+  <g transform="translate(300 446)">${plate(1.25,.62)}</g>${g}<g class="o-1">${hot}</g>`;
+}
+
 /* ---- table for the order page ---- */
 const non=`<circle r="86" cy="7" fill="#0b5a62"/><circle r="85" fill="#c8741f"/><circle r="80" fill="#eda53f"/><circle r="52" fill="#d98a2c"/>`+ring(12,()=>`<circle cy="-42" r="3.500" fill="#8a4512"/><circle cy="-28" r="3" fill="#8a4512"/><path d="M-9-66q9-8 18 0" stroke="#ffdc93" stroke-width="5" fill="none" stroke-linecap="round"/>`)+`<circle r="8" fill="#8a4512"/>`+ses(26);
 const icon=[`<circle r="66" fill="#f6cf78"/>${grains(120,()=>{const a=rnd(0,6.3),r=rnd(0,58);return [Math.cos(a)*r,Math.sin(a)*r]},'#fff3cc')}${Array.from({length:16},()=>`<g transform="translate(${f(rnd(-42,42))} ${f(rnd(-42,42))}) rotate(${f(rnd(0,180))}) scale(.7)">${carrot()}</g>`).join('')}${[[-20,-8],[22,12],[-6,30],[14,-28]].map(([x,y])=>`<g transform="translate(${x} ${y})">${beef(.72)}</g>`).join('')}<g transform="translate(2 0) scale(.72)">${garlic}</g>`,
  [[-28,-14,-20],[30,-10,30],[0,28,180]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(.72)">${somsa(true)}${ses(9)}</g>`).join(''),
- [-34,0,34].map(y=>`<g transform="translate(0 ${y}) rotate(90)"><path d="M0-92V92" stroke="#aab1c2" stroke-width="6" stroke-linecap="round"/>${[-42,0,42].map(q=>`<g transform="translate(0 ${q}) scale(.62)">${cube(0).replace(/opacity="0"/,'')}</g>`).join('')}</g>`).join('')];
-const spots=[[168,300],[438,318],[300,520]];
-const tableScene=()=>`<rect x="-400" width="1400" height="720" fill="${C.tq}"/>${[[0,0],[600,0],[0,720],[600,720]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(1.550)">${suzani('#0c7f88','#0a6d78','#ffd36b','#19b3b8','#b3173a')}</g>`).join('')}
- <g transform="translate(300 196) scale(.9)">${non}</g>
- <g transform="translate(492 516)"><path d="M52 6q46-4 52-34" stroke="#0c1b4f" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M-56-16q-42 18 0 44" stroke="${C.cob}" stroke-width="13" fill="none"/><circle r="62" cy="6" fill="#0c1b4f"/><circle r="61" fill="${C.cob}"/>${ring(12,()=>`<path d="M0-34C-9-41-8-51 0-56 8-51 9-41 0-34z" fill="${C.w}"/>`)}<circle r="29" fill="${C.w}"/><circle r="22" fill="${C.cob}"/><circle r="9" fill="${C.saf}"/></g>
- <g transform="translate(106 512)"><circle r="42" cy="5" fill="#0b5a62"/><circle r="41" fill="${C.w}"/><circle r="36" fill="${C.cob}"/><circle r="30" fill="#d99a1c"/><path d="M-18-8Q-8-20 6-20" stroke="#ffe59b" stroke-width="5" fill="none" stroke-linecap="round"/></g>
- ${spots.map(([x,y],i)=>`<g transform="translate(${x} ${y})">${plate(.56,.56)}<g class="served" id="sv${i}" style="display:none">${icon[i]}<g transform="translate(82 -78)"><circle r="25" fill="${C.cr}"/><text y="8" text-anchor="middle" fill="#fff" font-family="Yeseva One,Georgia,serif" font-size="23"></text></g></g></g>`).join('')}`;
+ [-34,0,34].map(y=>`<g transform="translate(0 ${y}) rotate(90)"><path d="M0-92V92" stroke="#aab1c2" stroke-width="6" stroke-linecap="round"/>${[-42,0,42].map(q=>`<g transform="translate(0 ${q}) scale(.62)">${cube(0).replace(/opacity="0"/,'')}</g>`).join('')}</g>`).join(''),
+ [[-28,-26],[30,-24],[-26,28],[30,30]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.66)" data-opt="0">${mantiOne()}<ellipse cy="-8" rx="20" ry="11" fill="#fff"/></g>`).join(''),
+ `<circle r="68" fill="#dd6a1f"/><g transform="translate(-126 -160) scale(.42)">${strands(34,'#fff0c4','#d9ab5e')}</g>${[[-22,-8],[24,10],[2,-26]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.7)">${beef()}</g>`).join('')}${[[-20,24,'#e0262f'],[22,-20,'#3f9b46'],[4,14,'#ffb21f']].map(([x,y,c])=>`<g transform="translate(${x} ${y}) scale(.75)">${pepper(c)}</g>`).join('')}`,
+ [[-32,-22],[24,-32],[34,20],[-20,30],[0,-2]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.72)">${tomato()}</g>`).join('')+[[-14,-14],[20,14]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.8)">${slip}</g>`).join('')+`<g transform="translate(-4 20) rotate(50) scale(.7)">${basil}</g>`];
+const spots=[[122,300],[300,372],[478,300],[122,494],[300,566],[478,494]];
+const tableScene=()=>`<rect x="-600" y="-300" width="1800" height="1320" fill="${C.tq}"/>${[[0,0],[600,0],[0,720],[600,720]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(1.550)">${suzani('#0c7f88','#0a6d78','#ffd36b','#19b3b8','#b3173a')}</g>`).join('')}
+ <g transform="translate(300 192) scale(.86)">${non}</g>
+ <g transform="translate(486 648) scale(.8)"><path d="M52 6q46-4 52-34" stroke="#0c1b4f" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M-56-16q-42 18 0 44" stroke="${C.cob}" stroke-width="13" fill="none"/><circle r="62" cy="6" fill="#0c1b4f"/><circle r="61" fill="${C.cob}"/>${ring(12,()=>`<path d="M0-34C-9-41-8-51 0-56 8-51 9-41 0-34z" fill="${C.w}"/>`)}<circle r="29" fill="${C.w}"/><circle r="22" fill="${C.cob}"/><circle r="9" fill="${C.saf}"/></g>
+ <g transform="translate(116 646) scale(.9)"><circle r="42" cy="5" fill="#0b5a62"/><circle r="41" fill="${C.w}"/><circle r="36" fill="${C.cob}"/><circle r="30" fill="#d99a1c"/><path d="M-18-8Q-8-20 6-20" stroke="#ffe59b" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+ ${spots.map(([x,y],i)=>`<g transform="translate(${x} ${y})">${plate(.42,.42)}<g class="served" id="sv${i}" style="display:none"><g transform="scale(.76)">${icon[i]}</g><g transform="translate(64 -60)"><circle r="23" fill="${C.cr}"/><text y="8" text-anchor="middle" fill="#fff" font-family="Yeseva One,Georgia,serif" font-size="23"></text></g></g></g>`).join('')}`;
 
 /* ---------- build the pages ---------- */
 const chekich=`<svg viewBox="-50 -50 100 100" fill="currentColor"><circle r="47" fill="none" stroke="currentColor" stroke-width="3"/>${ring(16,()=>`<circle cy="-39" r="3"/>`)}${ring(8,()=>`<path d="M0-24l4-8-4-4-4 4z"/>`)}<circle r="20" fill="#fbfaf6" stroke="currentColor" stroke-width="2"/></svg>`;
-const band=(i)=>`<svg class="band" viewBox="0 0 640 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="40" fill="${[C.cob,C.cr,'#5b1140',C.tq][i]}"/>${Array.from({length:17},(_,n)=>`<g transform="translate(${n*40} 20)"><g transform="scale(.15)">${suzani(...[[C.tq,C.w,C.saf,C.cob,C.cr],[C.saf,C.w,C.cob,C.cr,C.tq],['#e0457b',C.saf,C.w,'#5b1140',C.tq],[C.w,C.cob,C.saf,C.cr,C.tq]][i])}</g><path d="M20-5l5 5-5 5-5-5z" fill="${C.w}"/></g>`).join('')}</svg>`;
+const band=(i)=>`<svg class="band" viewBox="0 0 640 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="40" fill="${[C.cob,C.cr,'#5b1140','#0f7f88','#c9431f','#2b7047',C.tq][i]}"/>${Array.from({length:17},(_,n)=>`<g transform="translate(${n*40} 20)"><g transform="scale(.15)">${suzani(...[[C.tq,C.w,C.saf,C.cob,C.cr],[C.saf,C.w,C.cob,C.cr,C.tq],['#e0457b',C.saf,C.w,'#5b1140',C.tq],[C.w,C.saf,C.cr,C.cob,C.tq],[C.saf,C.w,C.cob,C.cr,C.tq],['#ff6a55',C.w,C.saf,C.cr,C.tq],[C.w,C.cob,C.saf,C.cr,C.tq]][i])}</g><path d="M20-5l5 5-5 5-5-5z" fill="${C.w}"/></g>`).join('')}</svg>`;
 const L=$('#L'),R=$('#R');
-L.innerHTML=[0,1,2].map(i=>`<section class="page dish" data-i="${i}">${band(i)}
+L.innerHTML=all.map(i=>`<section class="page dish" data-i="${i}">${band(i)}
  <div class="head"><h2 data-t="n"></h2><p class="price"><span></span> <small></small></p></div><p class="desc" data-t="p"></p>
  <div class="opts" role="group"></div>
  <div class="buy"><div class="qty"><button data-q="-1">−</button><b>1</b><button data-q="1">+</button></div><button class="add"></button><div class="stamp">${chekich}<b></b></div></div><p class="meta" data-t="m"></p></section>`).join('')
- +`<section class="page order">${band(3)}<h2></h2><ul id="lines" class="lines"></ul><div class="tot"><b id="total"></b><button class="add" id="show"></button></div><p class="note"></p></section><div class="shade"></div><div class="gut"></div>`;
+ +`<section class="page order">${band(N)}<h2></h2><ul id="lines" class="lines"></ul><div class="tot"><b id="total"></b><button class="add" id="show"></button></div><p class="note"></p></section><div class="shade"></div><div class="gut"></div>`;
 const svg=(s,cls='')=>`<svg class="sc ${cls}" viewBox="0 0 600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
 const cov=(h,y,m)=>`<rect width="600" height="${h}" fill="${C.cob}"/><rect x="22" y="22" width="556" height="${h-44}" rx="4" fill="none" stroke="${C.saf}" stroke-width="4"/><rect x="34" y="34" width="532" height="${h-68}" fill="none" stroke="${C.w}" stroke-width="7" stroke-dasharray="1 15" stroke-linecap="round"/>
  ${(h<600?[70,110,250,290]:[45,135,225,315]).map((a,i)=>`<g transform="translate(300 ${y}) rotate(${a}) translate(0 ${-102*m}) scale(${m*.64})">${sprig('#19a7ae',i%2?C.saf:'#e2375c')}</g>`).join('')}<g transform="translate(300 ${y}) scale(${m})">${suzani('#d11f45',C.w,C.saf,C.cob,C.tq)}</g>`;
 const cover=`<g class="vt">${cov(700,262,1.64)}</g><g class="vs">${cov(470,160,.98)}</g>`;
 R.innerHTML=`<section class="page cover">${svg(cover,'cv')}<div class="in"><h1>Dasturxon</h1><p></p><button class="go"></button></div></section>`
- +[osh,somsaScene,shash].map((s,i)=>`<section class="page scene" role="img" data-i="${i}">${svg(s())}</section>`).join('')
+ +[osh,somsaScene,shash,mantiScene,lagman,achichuk].map((s,i)=>`<section class="page scene" role="img" data-i="${i}">${svg(s())}</section>`).join('')
  +`<section class="page table" role="img">${svg(tableScene())}</section><div class="shade"></div><div class="gut"></div>`;
 $('#cloth').innerHTML=`<rect width="1440" height="900" fill="#8e1630"/>`+[[90,120,1.7],[1350,120,1.7],[90,780,1.7],[1350,780,1.7],[720,-40,1.5],[720,940,1.5],[400,450,1.3],[1040,450,1.3]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})">${suzani('#b3233f','#7a0f27','#f2a91f','#a51d3a','#19a7ae')}</g>`).join('')
  +[[90,450,0],[1350,450,0],[330,80,90],[1110,80,-90],[330,850,90],[1110,850,-90]].map(([x,y,r])=>`<g transform="translate(${x} ${y+40}) rotate(${r})">${sprig('#c43a52','#f2a91f')}</g>`).join('');
-$('#tabs').innerHTML=[1,2,3].map(i=>`<button data-spread="${i}"></button>`).join('');
+$('#tabs').innerHTML=all.map(i=>i+1).map(i=>`<button data-spread="${i}"></button>`).join('');
 const left=[null,...$$('.page',L)], right=$$('.page',R), scenes=$$('.scene');
 
 /* ---------- cooking ---------- */
 const kits=scenes.map(s=>({
   ps:$$('.p',s).map(e=>{const [x,y,t,d,r,sp,sc,fx,fy,fs]=e.dataset.p.split(',');return {e,x:+x,y:+y,t:+t,d:+d,r:+r,sp:+sp,s:+sc,fly:fx!==''?[+fx,+fy,+fs]:null,u:-1}}),
-  bk:$$('.bk',s),ses:$$('.ses',s),dome:$('.dome',s),steam:$('.steam',s),heat:$('.heat',s),burst:$('.burst',s),k:-1}));
+  bk:$$('.bk',s),ses:$$('.ses',s),dome:$('.dome',s),steam:$('.steam',s),heat:$('.heat',s),burst:$('.burst',s),lid:$('.lid',s),puff:$('.puff',s),k:-1}));
 function cook(i,k){
   const q=kits[i]; if(q.k===k)return; q.k=k;
   for(const p of q.ps){const u=clamp((k-p.t)/p.d); if(u===p.u)continue; p.u=u;
@@ -407,13 +488,18 @@ function cook(i,k){
     if(p.fly){const e=1-Math.pow(1-u,3);x=p.fly[0]+(x-p.fly[0])*e;y=p.fly[1]+(y-p.fly[1])*e-Math.sin(u*Math.PI)*46;s=p.fly[2]+(s-p.fly[2])*e}
     else y-=u<.78?(1-(u/.78)**2)*560:Math.sin((u-.78)/.22*Math.PI)*9;
     p.e.setAttribute('transform',`translate(${f(x)} ${f(y)}) rotate(${f(p.r+(1-u)*p.sp)}) scale(${s.toFixed(3)})`)}
-  const bake=clamp((k-[0,.48,.52][i])/.2), end=clamp((k-.86)/.14);
+  const bake=clamp((k-[0,.48,.52,.45,0,0][i])/.2), end=clamp((k-.86)/.14);
   q.bk.forEach(e=>e.setAttribute('opacity',bake));
   q.ses.forEach(e=>e.setAttribute('opacity',clamp((k-.4)/.08)));
   if(q.dome){const d=ease(clamp((k-.42)/.2));q.dome.setAttribute('transform',`translate(0 ${f(408*(1-d))}) scale(1 ${d.toFixed(3)})`);q.dome.style.display=d?'':'none'}
   if(q.heat)q.heat.setAttribute('opacity',.2+.7*bake);
-  q.steam.setAttribute('opacity',end);
-  const b=q.burst,w=Math.max(0,1-Math.abs(k-b.dataset.at)/.11),v=Math.sin(w*Math.PI/2);
+  q.steam?.setAttribute('opacity',end);
+  if(q.lid){ // comes down, rattles while steaming, lifts away
+    const dn=ease(clamp((k-.34)/.08)),up=ease(clamp((k-.66)/.1)),on=dn-up;
+    q.lid.style.display=on>.002?'':'none';
+    q.lid.setAttribute('transform',`translate(${f(up*160)} ${f(-(1-on)*620+(on===1?Math.sin(k*260)*3:0))}) rotate(${f(up*16)} 300 330)`);
+    q.puff.setAttribute('opacity',f(Math.min(clamp((k-.44)/.06),clamp((.8-k)/.08))))}
+  const b=q.burst;if(!b)return;const w=Math.max(0,1-Math.abs(k-b.dataset.at)/.11),v=Math.sin(w*Math.PI/2);
   b.style.display=v>.01?'':'none';
   b.setAttribute('transform',`translate(${b.dataset.x} ${b.dataset.y}) scale(${(.7+.3*v).toFixed(3)} ${v.toFixed(3)}) translate(${-b.dataset.x} ${-b.dataset.y})`);
 }
@@ -421,8 +507,8 @@ function cook(i,k){
 /* ---------- layout ---------- */
 let W=0,H=0,tall=false,VH=innerHeight;
 const F=.9,B=1.7,HOLD=.15, unit=F+B;               // screens of scroll per page turn / per dish
-const total=3*unit+F+HOLD;
-const rest=s=>s===0?0:s===4?3*unit+F+HOLD/2:(s-1)*unit+F+B; // where each spread sits, finished
+const total=N*unit+F+HOLD;
+const rest=s=>s===0?0:s===END?N*unit+F+HOLD/2:(s-1)*unit+F+B; // where each spread sits, finished
 function layout(){
   const w=$('#stage').clientWidth,hh=$('#stage').clientHeight,small=w<=760,room=hh-(small?116:132)-(small?14:34);
   VH=hh; tall=w<900&&w/hh<1.15;
@@ -433,7 +519,8 @@ function layout(){
   if(tall){box(L,-W/2,-H);box(R,-W/2,0);box($('#bl'),-W/2,-H,9);box($('#br'),-W/2,0,9)}
   else{box(L,-W,-H/2);box(R,0,-H/2);box($('#bl'),-W,-H/2,9);box($('#br'),0,-H/2,9)}
   const slim=W/H>1.05;
-  $$('.sc').forEach(s=>s.setAttribute('viewBox',s.classList.contains('cv')?(slim?'0 0 600 470':'0 0 600 700'):slim&&s.parentNode.classList.contains('table')?'-90 105 780 560':slim?'0 205 600 420':'0 0 600 700'));
+  $$('.sc').forEach(s=>s.setAttribute('viewBox',s.classList.contains('cv')?(slim?'0 0 600 470':'0 0 600 700'):slim&&s.parentNode.classList.contains('table')?'0 98 600 602':slim?'0 205 600 420':'0 0 600 700'));
+  $('.table svg').setAttribute('preserveAspectRatio','xMidYMid '+(slim?'meet':'slice'));
   $('.cv',R).setAttribute('preserveAspectRatio','none');$('.vt').style.display=slim?'none':'';$('.vs').style.display=slim?'':'none';
   $('#run').style.height=(total+1)*VH+'px';
   leafFor=-1;
@@ -441,8 +528,8 @@ function layout(){
 
 /* ---------- the turning page: a chain of strips, each lagging the one nearer the spine ---------- */
 let leaf=null,leafFor=-1,strips=[],shades=[];
-function makeLeaf(s){
-  leaf?.remove(); leaf=null; leafFor=s; if(s<0)return;
+function makeLeaf(s,to=s+1){
+  leaf?.remove(); leaf=null; leafFor=s<0?-1:s+'-'+to; if(s<0)return;
   const n=s===0?1:tall?6:9, size=(tall?H:W)/n;
   leaf=document.createElement('div'); leaf.id='leaf'; leaf.className=s===0?'hard':''; leaf.setAttribute('aria-hidden','true'); leaf.inert=true;
   leaf.style.cssText=(tall?`left:${-W/2}px;top:0`:`left:0;top:${-H/2}px`)+`;width:${W}px;height:${H}px;transform:translateZ(1px)`;
@@ -459,7 +546,7 @@ function makeLeaf(s){
     const e=document.createElement('div');e.className='strip';
     const ov=k<n-1?.7:0;
     e.style.cssText=tall?`left:0;top:${k?size:0}px;width:${W}px;height:${size+ov}px;transform-origin:50% 0`:`top:0;left:${k?size:0}px;height:${H}px;width:${size+ov}px;transform-origin:0 50%`;
-    e.append(face(right[s],k,false,'R'),face(left[s+1],k,true,'L')); host.append(e); host=e; strips.push(e)}
+    e.append(face(right[s],k,false,'R'),face(left[to],k,true,'L')); host.append(e); host=e; strips.push(e)}
   $('#book').append(leaf);
 }
 function bend(t){
@@ -473,30 +560,33 @@ function bend(t){
 let cur=-1,shownKey='',say='';
 function where(p){ // -> {s, flip 0..1 or null, k}
   if(p<=0)return{s:0,flip:null,k:0};
-  for(let i=0;i<4;i++){const a=i*unit;
+  for(let i=0;i<END;i++){const a=i*unit;
     if(p<a+F)return p<=a?{s:i,flip:null,k:1}:{s:i,flip:(p-a)/F,k:i?1:0};
-    if(i<3&&p<=a+unit)return{s:i+1,flip:null,k:(p-a-F)/B}}
-  return{s:4,flip:null,k:1};
+    if(i<N&&p<=a+unit)return{s:i+1,flip:null,k:(p-a-F)/B}}
+  return{s:END,flip:null,k:1};
 }
 function draw(p){
-  let {s,flip,k}=where(p);
+  let {s,flip,k}=where(p),to=s+1;
+  if(leap){const u=clamp((performance.now()-leap.t0)/1050),a=Math.min(leap.a,leap.b);
+    if(u<1){s=a;to=Math.max(leap.a,leap.b);k=1;flip=clamp(leap.b>leap.a?u:1-u,.001,.999)}else leap=null}
   if(still.matches){if(flip!==null){s=flip<.5?s:s+1;flip=null}k=1}
-  for(let i=0;i<3;i++)cook(i,i+1<s?1:i+1===s?(flip!==null?1:k):0);
-  if(flip!==null){if(leafFor!==s)makeLeaf(s);bend(flip)} else if(leafFor!==-1||leaf)makeLeaf(-1);
-  const key=s+(flip!==null?'f':'')+(tall?'t':'');
+  if(leap){if(s)cook(s-1,1);if(to<=N)cook(to-1,1)}
+  else for(const i of all)cook(i,i+1<s?1:i+1===s?(flip!==null?1:k):0);
+  if(flip!==null){if(leafFor!==s+'-'+to)makeLeaf(s,to);bend(flip)} else if(leafFor!==-1||leaf)makeLeaf(-1);
+  const key=s+(flip!==null?'f'+to:'')+(tall?'t':'');
   if(key!==shownKey){shownKey=key;
     left.forEach((e,i)=>{if(e){e.hidden=i!==s;e.inert=flip!==null}});
-    right.forEach((e,i)=>{const on=i===(flip!==null?s+1:s);e.hidden=!on;e.inert=flip!==null;e.classList.toggle('on',on&&flip===null)});
+    right.forEach((e,i)=>{const on=i===(flip!==null?to:s);e.hidden=!on;e.inert=flip!==null;e.classList.toggle('on',on&&flip===null)});
     $('#bl').style.visibility=s===0?'hidden':'visible'; L.style.visibility=s===0?'hidden':'visible'}
   const open=s===0?(flip===null?0:ease(flip)):1, sh=flip===null?0:Math.sin(flip*Math.PI)*.2;
   $('.shade',L).style.opacity=flip>.5?sh:0; $('.shade',R).style.opacity=flip!==null?sh*(1-flip):0;
   const off=(1-open)*.5;
   const lift=flip===null?0:Math.sin(flip*Math.PI)*3;
   $('#book').style.transform=(tall?`translateY(${-off*H}px)`:`translateX(${-off*W}px)`)+` rotateX(${still.matches?0:(tall?2:4)+(1-open)*12+lift}deg)`+(tall?'':` rotateZ(${((1-open)*-3).toFixed(2)}deg)`);
-  const now=flip!==null&&flip>.5?s+1:s; if(now!==cur){cur=now;$$('[data-spread]').forEach(b=>b.setAttribute('aria-current',+b.dataset.spread===cur));$('#prev').disabled=cur===0;$('#next').disabled=cur===4}
+  const now=flip!==null&&flip>.5?to:s; if(now!==cur){cur=now;$$('[data-spread]').forEach(b=>b.setAttribute('aria-current',+b.dataset.spread===cur));{const n=$('#tabs'),b=n.children[cur-1];if(b)n.scrollTo({left:b.offsetLeft-(n.clientWidth-b.offsetWidth)/2,behavior:still.matches?'auto':'smooth'})}$('#prev').disabled=cur===0;$('#next').disabled=cur===END}
   const t=T[S.lang]; let msg='',lvl=0;
-  if(cur===0)msg=t.scroll; else if(cur===4){msg=t.bag;lvl=1}
-  else{lvl=flip===null?k:(cur===s?1:0);const m=marks[cur-1];let j=0;m.forEach((v,x)=>{if(lvl>=v)j=x});msg=lvl<.01?t.cook:lvl>.985?t.done:t.d[cur-1].s[j]}
+  if(cur===0)msg=t.scroll; else if(cur===END){msg=t.bag;lvl=1}
+  else{lvl=flip===null||leap?k:(cur===s?1:0);const m=marks[cur-1];let j=0;m.forEach((v,x)=>{if(lvl>=v)j=x});msg=lvl<.01?t.cook:lvl>.985?t.done:t.d[cur-1].s[j]}
   if(msg!==say){say=msg;$('#say').textContent=msg}
   $('#tea').setAttribute('y',f(34-lvl*25));
 }
@@ -509,11 +599,14 @@ function glide(to,ms){
   const from=at(),d=Math.abs(to-from); if(d<.004)return;
   tween={from,to,t0:performance.now(),ms:ms??clamp(d*1250,500,4300)};
 }
-const spread=s=>glide(rest(clamp(s,0,4)));
+let leap=null;
+const spread=s=>{ s=clamp(s,0,END); if(leap)return;
+  if(!still.matches&&Math.abs(s-cur)>1){tween=null;leap={a:cur,b:s,t0:performance.now()};pos=rest(s);scrollTo(0,pos*VH);return}
+  glide(rest(s))};
 function settle(){
   if(tween||still.matches)return; const w=where(at());
   if(w.flip!==null){if(w.flip>(dir>0?.25:.75))glide(rest(w.s+1));else glide(rest(w.s))}
-  else if(dir>0&&w.s>0&&w.s<4&&w.k<.05)glide(rest(w.s));
+  else if(dir>0&&w.s>0&&w.s<END&&w.k<.05)glide(rest(w.s));
 }
 const stop=()=>{tween=null};
 addEventListener('wheel',stop,{passive:true});
@@ -527,7 +620,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='ArrowLeft'){e.preventDefault();spread(target()-1)}
   else if(/^(ArrowUp|ArrowDown|Page|Home|End| )/.test(e.key))stop();
 });
-const target=()=>tween?[0,1,2,3,4].reduce((a,s)=>Math.abs(rest(s)-tween.to)<Math.abs(rest(a)-tween.to)?s:a,0):cur;
+const target=()=>leap?leap.b:tween?[...Array(END+1).keys()].reduce((a,s)=>Math.abs(rest(s)-tween.to)<Math.abs(rest(a)-tween.to)?s:a,0):cur;
 function frame(now){
   if(tween){const u=clamp((now-tween.t0)/tween.ms),e=u<.5?2*u*u:1-(2-2*u)**2/2,q=.45*e+.55*u;
     pos=tween.from+(tween.to-tween.from)*q;scrollTo(0,pos*VH);if(u===1)tween=null}
@@ -561,7 +654,7 @@ function bill(){
   $('#show').textContent=final?t.edit:t.show; $('#show').disabled=!n;
   $('.order h2').textContent=final?t.ready:t.order; $('.order h2').style.fontSize=final?'clamp(22px,6.5cqmin,34px)':'';
   $('#count').textContent=n||''; $('#bag').ariaLabel=`${t.bag}: ${n}`;
-  for(let i=0;i<3;i++){const c=count(i),s=$('#sv'+i);s.style.display=c?'':'none';$('text',s).textContent=c;
+  for(const i of all){const c=count(i),s=$('#sv'+i);s.style.display=c?'':'none';$('text',s).textContent=c;
     const st=$$('.stamp',L)[i];st.classList.toggle('on',c>0);$('b',st).textContent=c||''}
   save();
 }
