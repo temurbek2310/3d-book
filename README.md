@@ -7,7 +7,7 @@
 Turn the pages, watch each dish cook as you scroll, and build an order.
 Written in HTML, CSS and JavaScript, with no framework, no build step and no image files in the app.
 
-
+### [▶ Open the live demo](https://temurbek2310.github.io/3d-book/)
 
 ![Opening the book and cooking osh](docs/preview/demo.webp)
 
