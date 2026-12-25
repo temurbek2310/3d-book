@@ -7,6 +7,8 @@
 Turn the pages, watch each dish cook as you scroll, and build an order.
 Written in HTML, CSS and JavaScript, with no framework, no build step and no image files in the app.
 
+
+
 ![Opening the book and cooking osh](docs/preview/demo.webp)
 
 </div>
