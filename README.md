@@ -1,81 +1,94 @@
-<div align="center">
+<a href="https://temurbek2310.github.io/3d-book/"><img src="docs/preview/banner.jpg" alt="Dasturxon: a menu book open at osh, with rice, beef and garlic steaming in a qozon over a fire"></a>
 
-# Dasturxon
+<h3 align="center"><a href="https://temurbek2310.github.io/3d-book/">Open the menu</a></h3>
 
-**An interactive 3D menu book for Uzbek food**
+A *dasturxon* is the cloth an Uzbek meal is laid on, and the meal itself. This one is a 3D menu book for the browser. Scroll, and the cover opens, the pages bend and turn, and each dish cooks in front of you before you order it.
 
-Turn the pages, watch each dish cook as you scroll, and build an order.
-Written in HTML, CSS and JavaScript, with no framework, no build step and no image files in the app.
+It is one HTML file. Every dish, flame and pattern is drawn in code, with no image files and no framework.
 
-### [▶ Open the live demo](https://temurbek2310.github.io/3d-book/)
+<img src="docs/preview/demo.webp" width="100%" alt="The book opening and the osh cooking">
 
-![Opening the book and cooking osh](docs/preview/demo.webp)
+## Scroll to cook
 
-</div>
+Scrolling moves the recipe forward. Scroll back and the ingredients lift out of the pot again.
 
-## Features
+![Osh in six steps: onion, beef, yellow carrot, rice, garlic and chilli, ready to eat](docs/preview/cooking.jpg)
 
-- **3D book** with a hardcover and pages that bend as they turn
-- **Scroll-driven cooking:** scroll forward to cook, scroll back to undo
-- **Eight spreads:** six dishes, tea and sweets, each with its own artwork and choices
-- **Working order page** with quantities, totals and a table that fills with what you pick
-- **Three languages:** English, Uzbek and Russian
-- **Responsive:** two facing pages on wide screens, a flip-up notepad on phones
-- **Accessible controls:** keyboard navigation, visible focus, labelled buttons and reduced-motion support
-- **Remembers** the language, choices and order in the visitor's browser
+## The menu
 
-## Previews
+<table>
+<tr>
+<td width="50%"><img src="docs/preview/osh.jpg" alt="Osh in a qozon"><br><b>Osh.</b> Tashkent or Samarkand style</td>
+<td width="50%"><img src="docs/preview/somsa.jpg" alt="Somsa from the tandir"><br><b>Somsa.</b> Baked on the wall of a clay tandir</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/preview/shashlik.jpg" alt="Shashlik over coals"><br><b>Shashlik.</b> Threaded, then turned over hot coals</td>
+<td width="50%"><img src="docs/preview/manti.jpg" alt="Manti in a steamer"><br><b>Manti.</b> Steamed in a stacked qasqon</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/preview/lagman.jpg" alt="A bowl of lagman"><br><b>Lagman.</b> Hand-pulled noodles, in broth or fried</td>
+<td width="50%"><img src="docs/preview/achichuk.jpg" alt="Achichuk salad"><br><b>Achichuk.</b> Tomato and onion, mild or with chilli</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/preview/tea.jpg" alt="A teapot and piyola"><br><b>Tea.</b> Green, black or with lemon</td>
+<td width="50%"><img src="docs/preview/sweets.jpg" alt="A plate of halva"><br><b>Sweets.</b> Halva, pakhlava or navat sugar</td>
+</tr>
+</table>
 
-| Cover | Page turn |
-| :---: | :---: |
-| ![Embroidered book cover](docs/preview/cover.jpg) | ![A page bending as it turns](docs/preview/turn.jpg) |
+### The table fills as you order
 
-### The menu
+The last spread lists the order and its total, and sets a plate on the table for each dish you chose. "Show to the waiter" turns it into a page to hand over.
 
-| Osh | Somsa |
-| :---: | :---: |
-| ![Osh in a qozon](docs/preview/osh.jpg) | ![Somsa from the tandir](docs/preview/somsa.jpg) |
-| **Shashlik** | **Manti** |
-| ![Shashlik over coals](docs/preview/shashlik.jpg) | ![Manti in a steamer](docs/preview/manti.jpg) |
-| **Lagman** | **Achichuk** |
-| ![A bowl of lagman](docs/preview/lagman.jpg) | ![Achichuk salad](docs/preview/achichuk.jpg) |
-| **Tea** | **Sweets** |
-| ![Teapot and piyola](docs/preview/tea.jpg) | ![Plate of halva](docs/preview/sweets.jpg) |
+![An order list beside a turquoise table set with the chosen dishes](docs/preview/order.jpg)
 
-### Ordering and languages
+## The design
 
-| Order page | Russian |
-| :---: | :---: |
-| ![Order list and table](docs/preview/order.jpg) | ![Manti spread in Russian](docs/preview/russian.jpg) |
+![The palette of cobalt, crimson, saffron, turquoise and paper; suzani, tile and ikat patterns; and the two typefaces](docs/preview/design.jpg)
+
+- **The page is the tablecloth.** The book lies on crimson cloth covered in suzani roundels, the way a meal would.
+- **Patterns with a home.** Suzani embroidery, girih tile and ikat silk are drawn from Uzbek craft and give the dishes their settings.
+- **Words left, cooking right.** Name, price and choices always sit on quiet paper, so the artwork can be loud.
+- **One colour for action.** A bright red marks the button that adds to your order on every page.
+- **Progress you can see.** The small bowl at the bottom fills as the dish cooks.
+
+### Three languages
+
+English, Uzbek and Russian, switched from the top bar. Both typefaces cover Latin and Cyrillic, so the book keeps its character.
+
+![The osh page in English, Uzbek and Russian](docs/preview/languages.jpg)
 
 ### On a phone
 
+The two facing pages become a flip-up notepad.
+
 ![Cover, osh, tea and order pages on a phone, in Uzbek](docs/preview/mobile.jpg)
 
-## Run it locally
+## Run it
 
-Clone the repository and open `index.html` in a browser. There is nothing to install.
-An internet connection is only needed to load the two Google Fonts; without it, system fonts are used.
+Download the repository and open `index.html`. There is nothing to install. The two Google Fonts need an internet connection; without one, system fonts are used.
 
-To serve it over HTTP instead:
+> [!NOTE]
+> This is a sample menu. Prices, descriptions and allergen notes are placeholders, and "Show to the waiter" only displays the order: it does not send it to a kitchen or take payment.
 
-```bash
-python3 -m http.server 8000
-```
-
-Then visit <http://localhost:8000>.
-
-## Controls
+<details>
+<summary><b>Controls</b></summary>
+<br>
 
 | Action | Input |
 | --- | --- |
 | Cook and turn pages | Scroll or swipe up and down |
-| Previous or next spread | Left and right arrow keys, or the round arrow buttons |
+| Previous or next spread | <kbd>←</kbd> <kbd>→</kbd>, or the round arrow buttons |
 | Jump to a dish | Tabs at the top |
 | Open the order | Bag icon |
 | Change language | EN / UZ / RU menu |
 
-## How it works
+The language, choices and order are remembered in the visitor's browser. Reduced-motion settings are respected.
+
+</details>
+
+<details>
+<summary><b>How it works</b></summary>
+<br>
 
 Everything lives in [`index.html`](index.html).
 
@@ -87,7 +100,11 @@ Everything lives in [`index.html`](index.html).
 | Order | Plain JavaScript object, saved to `localStorage` under `dasturxon` |
 | Layout | CSS container units, with a separate arrangement for tall screens |
 
-## Customising the menu
+</details>
+
+<details>
+<summary><b>Make it your own menu</b></summary>
+<br>
 
 All edits are in the script in `index.html`.
 
@@ -97,18 +114,14 @@ All edits are in the script in `index.html`.
 | Prices | the `price` array, in the same order as the dishes |
 | When each step label appears | the `marks` array |
 
-Adding a dish also needs a scene function, an entry in the scene list, an order-table icon and plate position,
-a page-band colour, and the bag button's `data-spread` number.
+Adding a dish also needs a scene function, an entry in the scene list, an order-table icon and plate position, a page-band colour, and the bag button's `data-spread` number.
 
-## Deploy with GitHub Pages
+Before using it in a real restaurant, replace the sample content and have a native speaker review the Uzbek and Russian text. It has been tested in Chromium at desktop and phone sizes, not yet in Safari, Firefox or on a physical phone.
 
-1. Open **Settings → Pages** in the repository.
-2. Under **Source**, choose **Deploy from a branch**.
-3. Select the branch that holds this `index.html` and the `/ (root)` folder, then save.
+To publish it, open **Settings → Pages**, choose **Deploy from a branch**, and select the branch that holds this `index.html` with the `/ (root)` folder.
 
-## Before using it for a real restaurant
+</details>
 
-- Prices, descriptions and allergen notes are **sample content**.
-- Have a native speaker review the Uzbek and Russian text.
-- "Show to the waiter" displays the order on screen. It does not send it to a kitchen or take payment.
-- It has been tested in Chromium at desktop and phone sizes, not yet in Safari, Firefox or on a physical phone.
+## Credits
+
+Set in Yeseva One and Golos Text, loaded from Google Fonts.
