@@ -125,3 +125,7 @@ To publish it, open **Settings → Pages**, choose **Deploy from a branch**, and
 ## Credits
 
 Set in Yeseva One and Golos Text, loaded from Google Fonts.
+
+## Licence
+
+The code is available under the [MIT License](LICENSE). The typefaces keep their own licences.
